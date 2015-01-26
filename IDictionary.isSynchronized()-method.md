@@ -10,4 +10,4 @@ public bool isSynchronized();
 
 ## Result
 
-`TRUE` if read-safe; otherwise `FALSE`.
+`TRUE` if thread-safe; otherwise `FALSE`.
