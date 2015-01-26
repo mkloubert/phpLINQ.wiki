@@ -5,7 +5,7 @@ Generates a new sequence of numbers within a specified range. (s. [Range()](http
 ## Syntax
 
 ```php
-public static function range(number $start, int $count [, mixed $increaseBy]);
+public static Enumerable range(number $start, int $count [, mixed $increaseBy]);
 ```
 
 ## Parameters
