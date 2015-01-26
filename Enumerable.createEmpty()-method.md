@@ -15,9 +15,9 @@ The new instance.
 ## Examples
 
 ```php
-use \System\Collections;
+use \System\Linq;
 
-$dict = Dictionary::createEmpty();
+$dict = Enumerable::createEmpty();
 
 // 0
 $a = count($dict);
