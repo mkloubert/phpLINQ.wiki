@@ -55,7 +55,7 @@
 | [[min()|IEnumerable.min()-method]]  | Gets the minimum value of that sequence.  |
 | [[multiply()|IEnumerable.multiply()-method]]  | Multiplies all values of that sequence.  |
 | [[ofType()|IEnumerable.ofType()-method]]  | Filters all elements of the sequence with a specific type.  |
-| [[reset()|IEnumerable.reset()-method]]  | Same as [rewind()|http://php.net/manual/en/iterator.rewind.php].  |
+| [[reset()|IEnumerable.reset()-method]]  | Same as [rewind()](http://php.net/manual/en/iterator.rewind.php).  |
 | [[select()|IEnumerable.select()-method]]  | Projects each element of that sequence to a new value.  |
 | [[selectMany()|IEnumerable.selectMany()-method]]  | Projects each element (that have to be iterators or arrays) of that sequence to a new sequence and flattens the resulting sequences into one sequence.  |
 | [[skip()|IEnumerable.skip()-method]]  | Skips a number of elements.  |
