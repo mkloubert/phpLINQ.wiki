@@ -6,7 +6,7 @@
 
 | Name  | Description  |
 | ------------- | ------------- |
-| fromValues  | Creates a new instance from a list of values.  |
+| [[fromValues()|Dictionary.fromValues()-method]]  | Creates a new instance from a list of values.  |
 
 ## IDictionary
 
@@ -14,16 +14,16 @@
 
 | Name  | Description  |
 | ------------- | ------------- |
-| add  | Adds a new entry.  |
-| clear  | Removes all entries.  |
-| containsKey  | Checks if a key exists.  |
-| isFixedSize  | Gets a value indicating whether the dictionary object has a fixed size.  |
-| isReadOnly  | Gets a value indicating whether the dictionary object is read-only.  |
-| isSynchronized  | Gets a value indicating whether the dictionary object is thread-safe.  |
-| keys  | Returns all keys.  |
-| remove  | Removes an entry by key.  |
-| removeKey  | Same as remove().  |
-| values  | Returns all values.  |
+| [[add()|IDictionary.add()-method]]  | Adds a new entry.  |
+| [[clear()|IDictionary.clear()-method]]  | Removes all entries.  |
+| [[containsKey()|IDictionary.containsKey()-method]]  | Checks if a key exists.  |
+| [[isFixedSize()|IDictionary.isFixedSize()-method]]  | Gets a value indicating whether the dictionary object has a fixed size.  |
+| [[isReadOnly()|IDictionary.isReadOnly()-method]]  | Gets a value indicating whether the dictionary object is read-only.  |
+| [[isSynchronized()|IDictionary.isSynchronized()-method]]  | Gets a value indicating whether the dictionary object is thread-safe.  |
+| [[keys()|IDictionary.keys()-method]]  | Returns all keys.  |
+| [[remove()|IDictionary.remove()-method]]  | Removes an entry by key.  |
+| [[removeKey()|IDictionary.removeKey()-method]]  | Same as remove().  |
+| [[values()|IDictionary.values()-method]]  | Returns all values.  |
 
 ## IEnumerable
 
@@ -31,29 +31,29 @@
 
 | Name  | Description  |
 | ------------- | ------------- |
-| all  | Determines whether all elements of the sequence satisfy a condition.  |
-| any  | Determines whether any element of the sequence exists or satisfies a condition.  |
-| average  | Computes the average of that sequence.  |
-| cast  | Casts all elements of the sequence to a new type.  |
-| concat  | Concatenates that sequence with another.  |
-| contains  | Determines whether the sequence contains a specified element.  |
-| firstOrDefault  | Returns the first element of the sequence, or a default value if no element is found.  |
-| lastOrDefault  | Returns the last element of the sequence, or a default value if no element is found.  |
-| max  | Gets the maximum value of that sequence.  |
-| min  | Gets the minimum value of that sequence.  |
-| multiply  | Multiplies all values of that sequence.  |
-| ofType  | Filters all elements of the sequence with a specific type.  |
-| reset  | Same as [rewind()|http://php.net/manual/en/iterator.rewind.php].  |
-| select  | Projects each element of that sequence to a new value.  |
-| selectMany  | Projects each element (that have to be iterators or arrays) of that sequence to a new sequence and flattens the resulting sequences into one sequence.  |
-| skip  | Skips a number of elements.  |
-| skipWhile  | Bypasses elements in that sequence as long as a specified condition is true and then returns the remaining elements.  |
-| sum  | Calculates the sum of all elements of that sequence.  |
-| take  | Takes a number of elements.  |
-| takeWhile  | Takes elements in that sequence as long as a specified condition is true.  |
-| toArray  | Converts that sequence to a new PHP array.  |
-| toDictionary  | Converts that sequence to a new PHP array that is similar to a hashtable / dictionary.  |
-| where  | Filters the elements of that sequence.  |
+| [[all()|IEnumerable.all()-method]]  | Determines whether all elements of the sequence satisfy a condition.  |
+| [[any()|IEnumerable.any()-method]]  | Determines whether any element of the sequence exists or satisfies a condition.  |
+| [[average()|IEnumerable.average()-method]]  | Computes the average of that sequence.  |
+| [[cast()|IEnumerable.cast()-method]]  | Casts all elements of the sequence to a new type.  |
+| [[concat()|IEnumerable.concat()-method]]  | Concatenates that sequence with another.  |
+| [[contains()|IEnumerable.contains()-method]]  | Determines whether the sequence contains a specified element.  |
+| [[firstOrDefault()|IEnumerable.firstOrDefault()-method]]  | Returns the first element of the sequence, or a default value if no element is found.  |
+| [[lastOrDefault()|IEnumerable.lastOrDefault()-method]]  | Returns the last element of the sequence, or a default value if no element is found.  |
+| [[max()|IEnumerable.max()-method]]  | Gets the maximum value of that sequence.  |
+| [[min()|IEnumerable.min()-method]]  | Gets the minimum value of that sequence.  |
+| [[multiply()|IEnumerable.multiply()-method]]  | Multiplies all values of that sequence.  |
+| [[ofType()|IEnumerable.ofType()-method]]  | Filters all elements of the sequence with a specific type.  |
+| [[reset()|IEnumerable.reset()-method]]  | Same as [rewind()|http://php.net/manual/en/iterator.rewind.php].  |
+| [[select()|IEnumerable.select()-method]]  | Projects each element of that sequence to a new value.  |
+| [[selectMany()|IEnumerable.selectMany()-method]]  | Projects each element (that have to be iterators or arrays) of that sequence to a new sequence and flattens the resulting sequences into one sequence.  |
+| [[skip()|IEnumerable.skip()-method]]  | Skips a number of elements.  |
+| [[skipWhile()|IEnumerable.skipWhile()-method]]  | Bypasses elements in that sequence as long as a specified condition is true and then returns the remaining elements.  |
+| [[sum()|IEnumerable.sum()-method]]  | Calculates the sum of all elements of that sequence.  |
+| [[take()|IEnumerable.take()-method]]  | Takes a number of elements.  |
+| [[takeWhile()|IEnumerable.takeWhile()-method]]  | Takes elements in that sequence as long as a specified condition is true.  |
+| [[toArray()|IEnumerable.toArray()-method]]  | Converts that sequence to a new PHP array.  |
+| [[toDictionary()|IEnumerable.toDictionary()-method]]  | Converts that sequence to a new PHP array that is similar to a hashtable / dictionary.  |
+| [[where()|IEnumerable.where()-method]]  | Filters the elements of that sequence.  |
 
 ## Enumerable
 
@@ -61,10 +61,10 @@
 
 | Name  | Description  |
 | ------------- | ------------- |
-| createEmpty  | Creates a new empty sequence.  |
-| fromArray  | Creates a new sequence from a PHP array.  |
-| fromValues  | Creates a new sequence from a list of values.  |
-| range  | Generates a new sequence of numbers within a specified range.  |
-| repeat  | Generates a new sequence that contains one repeated value or object.  |
+| [[createEmpty()|Enumerable.createEmpty()-method]]  | Creates a new empty sequence.  |
+| [[fromArray()|Enumerable.fromArray()-method]]  | Creates a new sequence from a PHP array.  |
+| [[fromValues()|Enumerable.fromValues()-method]]  | Creates a new sequence from a list of values.  |
+| [[range()|Enumerable.range()-method]]  | Generates a new sequence of numbers within a specified range.  |
+| [[repeat()|Enumerable.repeat()-method]]  | Generates a new sequence that contains one repeated value or object.  |
 
 
