@@ -22,7 +22,7 @@ $dict = new Dictionary();
 $dict['TM'] = 5979;
 $dict['MK'] = 23979;
 
-foreach ($dict->values() as $key) {
+foreach ($dict->values() as $val) {
     // [0] 5979
     // [1] 23979
 }
