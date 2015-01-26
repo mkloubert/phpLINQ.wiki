@@ -22,7 +22,7 @@
 | [[isSynchronized()|IDictionary.isSynchronized()-method]]  | Gets a value indicating whether the dictionary object is thread-safe.  |
 | [[keys()|IDictionary.keys()-method]]  | Returns all keys.  |
 | [[remove()|IDictionary.remove()-method]]  | Removes an entry by key.  |
-| [[removeKey()|IDictionary.removeKey()-method]]  | Same as remove().  |
+| [[removeKey()|IDictionary.remove-method]]  | Same as [[remove()|IDictionary.remove-method]].  |
 | [[values()|IDictionary.values()-method]]  | Returns all values.  |
 
 ## IEnumerable
