@@ -1,4 +1,4 @@
-# IDictionary.add($key, $value) method
+# IDictionary->add($key, $value) method
 
 Adds a new entry (s. [Add()](https://msdn.microsoft.com/en-us/library/system.collections.idictionary.add%28v=vs.110%29.aspx)).
 
