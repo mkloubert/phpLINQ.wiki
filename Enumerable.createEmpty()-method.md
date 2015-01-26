@@ -5,7 +5,7 @@ Creates a new empty instance.
 ## Syntax
 
 ```php
-public static function createEmpty();
+public static Enumerable createEmpty();
 ```
 
 ## Result
