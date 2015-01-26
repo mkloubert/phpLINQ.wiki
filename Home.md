@@ -49,6 +49,7 @@
 | [[cast()|IEnumerable.cast()-method]]  | Casts all elements of the sequence to a new type.  |
 | [[concat()|IEnumerable.concat()-method]]  | Concatenates that sequence with another.  |
 | [[contains()|IEnumerable.contains()-method]]  | Determines whether the sequence contains a specified element.  |
+| [[count()|IEnumerable.count()-method]]  | Gets the number of elements of that sequence.  |
 | [[firstOrDefault()|IEnumerable.firstOrDefault()-method]]  | Returns the first element of the sequence, or a default value if no element is found.  |
 | [[lastOrDefault()|IEnumerable.lastOrDefault()-method]]  | Returns the last element of the sequence, or a default value if no element is found.  |
 | [[max()|IEnumerable.max()-method]]  | Gets the maximum value of that sequence.  |
