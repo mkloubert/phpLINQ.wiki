@@ -125,6 +125,6 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[take()|IEnumerable.take()-method]]  | Takes a number of elements.  |
 | [[takeWhile()|IEnumerable.takeWhile()-method]]  | Takes elements in that sequence as long as a specified condition is true.  |
 | [[toArray()|IEnumerable.toArray()-method]]  | Converts that sequence to a new PHP array.  |
-| [[toDictionary()|IEnumerable.toDictionary()-method]]  | Converts that sequence to a new PHP array that is similar to a hashtable / dictionary.  |
+| [[toDictionary()|IEnumerable.toDictionary()-method]]  | Converts that sequence to a hashtable / dictionary.  |
 | [[where()|IEnumerable.where()-method]]  | Filters the elements of that sequence.  |
 
