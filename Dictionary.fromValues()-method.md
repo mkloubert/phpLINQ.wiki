@@ -1,4 +1,4 @@
-# Dictionary.fromValues() method
+# Dictionary.fromValues($...) method
 
 Creates a new instance from a list of values / objects of any size.
 
