@@ -1,6 +1,6 @@
 # IEnumerable->average($defValue) method
 
-Computes the average of that sequence. (s. [Average()](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.average%28v=vs.90%29.aspx)).
+Computes the average of that sequence (s. [Average()](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.average%28v=vs.90%29.aspx)).
 
 ## Syntax
 
