@@ -17,8 +17,8 @@ The new instance.
 ```php
 use \System\Linq;
 
-$dict = Enumerable::createEmpty();
+$seq = Enumerable::createEmpty();
 
 // 0
-$a = count($dict);
+$a = count($seq);
 ```
