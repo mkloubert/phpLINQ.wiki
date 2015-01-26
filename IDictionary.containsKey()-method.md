@@ -5,7 +5,7 @@ Checks if a key exists (s. [Clear()](https://msdn.microsoft.com/en-us/library/sy
 ## Syntax
 
 ```php
-public function containsKey(mixed $key);
+public bool containsKey(mixed $key);
 ```
 
 ## Parameters
