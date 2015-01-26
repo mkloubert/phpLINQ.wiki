@@ -5,7 +5,7 @@ Creates a new instance from an array.
 ## Syntax
 
 ```php
-public static function fromArray(array $arr);
+public static Enumerable fromArray(array $arr);
 ```
 
 ## Parameters
