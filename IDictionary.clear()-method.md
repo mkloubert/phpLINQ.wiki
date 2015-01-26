@@ -1,4 +1,4 @@
-# IDictionary.clear() method
+# IDictionary->clear() method
 
 Removes all entries (s. [Clear()](https://msdn.microsoft.com/en-us/library/system.collections.idictionary.clear%28v=vs.110%29.aspx)).
 
