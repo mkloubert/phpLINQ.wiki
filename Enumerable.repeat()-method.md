@@ -5,7 +5,7 @@ Generates a new sequence that contains one repeated value or object. (s. [Repeat
 ## Syntax
 
 ```php
-public static function repeat(mixed $val, int $count);
+public static Enumerable repeat(mixed $val, int $count);
 ```
 
 ## Parameters
