@@ -1,16 +1,18 @@
 # phpLINQ Wiki
 
-## Dictionary
+## Classes and interfaces
 
-### Methods
+### Dictionary
+
+#### Methods
 
 | Name  | Description  |
 | ------------- | ------------- |
 | [[fromValues()|Dictionary.fromValues()-method]]  | Creates a new instance from a list of values.  |
 
-## Enumerable
+### Enumerable
 
-### Methods
+#### Methods
 
 | Name  | Description  |
 | ------------- | ------------- |
@@ -20,9 +22,9 @@
 | [[range()|Enumerable.range()-method]]  | Generates a new sequence of numbers within a specified range.  |
 | [[repeat()|Enumerable.repeat()-method]]  | Generates a new sequence that contains one repeated value or object.  |
 
-## IDictionary
+### IDictionary
 
-### Methods
+#### Methods
 
 | Name  | Description  |
 | ------------- | ------------- |
@@ -37,9 +39,9 @@
 | [[removeKey()|IDictionary.remove()-method]]  | Same as [[remove()|IDictionary.remove()-method]].  |
 | [[values()|IDictionary.values()-method]]  | Returns all values.  |
 
-## IEnumerable
+### IEnumerable
 
-### Methods
+#### Methods
 
 | Name  | Description  |
 | ------------- | ------------- |
