@@ -5,7 +5,7 @@ Creates a new instance from a list of values / objects of any size.
 ## Syntax
 
 ```php
-public static function fromValues([mixed $val1 [, mixed $... ]]);
+public static Enumerable fromValues([mixed $val1 [, mixed $... ]]);
 ```
 
 ## Parameters
