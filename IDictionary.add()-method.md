@@ -15,10 +15,6 @@ public function add($key, $value);
 | $key  | mixed  | The key.  |
 | $value  | mixed  | The value.  |
 
-## Result
-
-The dictionary instance itself.
-
 ## Exceptions
 
 | Type  | Description  |
