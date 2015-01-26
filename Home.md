@@ -29,6 +29,8 @@ foreach ($seq as $item) {
 
 ### Dictionary
 
+Common implementation of _IDictionary_ interface.
+
 #### Syntax
 
 ```php
@@ -43,6 +45,14 @@ class Dictionary implements IDictionary;
 
 ### Enumerable
 
+Common implementation of _IEnumerable_ interface.
+
+#### Syntax
+
+```php
+class Enumerable implements IDictionary;
+```
+
 #### Methods
 
 | Name  | Description  |
@@ -54,6 +64,8 @@ class Dictionary implements IDictionary;
 | [[repeat()|Enumerable.repeat()-method]]  | Generates a new sequence that contains one repeated value or object.  |
 
 ### IDictionary
+
+Implementation of [.NET IDictionary](https://msdn.microsoft.com/en-us/library/system.collections.idictionary%28v=vs.110%29.aspx) interface.
 
 #### Syntax
 
@@ -78,6 +90,8 @@ interface IDictionary extends \ArrayAccess,
 | [[values()|IDictionary.values()-method]]  | Returns all values.  |
 
 ### IEnumerable
+
+Implementation of [.NET IEnumerable](https://msdn.microsoft.com/en-us/library/system.collections.ienumerable%28v=vs.110%29.aspx) interface with [LINQ](https://msdn.microsoft.com/en-us/library/system.linq.enumerable%28v=vs.100%29.aspx) support.
 
 #### Syntax
 
