@@ -29,6 +29,12 @@ foreach ($seq as $item) {
 
 ### Dictionary
 
+#### Syntax
+
+```php
+class Dictionary implements IDictionary;
+```
+
 #### Methods
 
 | Name  | Description  |
@@ -49,6 +55,13 @@ foreach ($seq as $item) {
 
 ### IDictionary
 
+#### Syntax
+
+```php
+interface IDictionary extends \ArrayAccess,
+                              \System\Collections\Generic\IEnumerable;
+```
+
 #### Methods
 
 | Name  | Description  |
@@ -65,6 +78,12 @@ foreach ($seq as $item) {
 | [[values()|IDictionary.values()-method]]  | Returns all values.  |
 
 ### IEnumerable
+
+#### Syntax
+
+```php
+interface IEnumerable extends \Countable, \Iterator;
+```
 
 #### Methods
 
