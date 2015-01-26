@@ -1,4 +1,4 @@
-# Enumerable.createEmpty() method
+# Enumerable::createEmpty() method
 
 Creates a new empty instance.
 
