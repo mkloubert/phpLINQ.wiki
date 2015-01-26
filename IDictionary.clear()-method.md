@@ -5,7 +5,7 @@ Removes all entries (s. [Clear()](https://msdn.microsoft.com/en-us/library/syste
 ## Syntax
 
 ```php
-public function clear();
+public void clear();
 ```
 
 ## Examples
