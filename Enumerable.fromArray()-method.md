@@ -12,7 +12,7 @@ public static function fromArray(array $arr);
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $arr  | array  | The Array with the items.  |
+| $arr  | array  | The array with the items.  |
 
 ## Result
 
