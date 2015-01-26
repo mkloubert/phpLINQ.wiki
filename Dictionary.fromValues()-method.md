@@ -12,7 +12,7 @@ public static function fromValues([mixed $val1 [, mixed $... ]]);
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $...  | mixed  | The values / objects to add.  |
+| $...  | mixed  | [OPTIONAL] The values / objects to add.  |
 
 ## Result
 
