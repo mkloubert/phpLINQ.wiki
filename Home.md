@@ -8,6 +8,18 @@
 | ------------- | ------------- |
 | [[fromValues()|Dictionary.fromValues()-method]]  | Creates a new instance from a list of values.  |
 
+## Enumerable
+
+### Methods
+
+| Name  | Description  |
+| ------------- | ------------- |
+| [[createEmpty()|Enumerable.createEmpty()-method]]  | Creates a new empty sequence.  |
+| [[fromArray()|Enumerable.fromArray()-method]]  | Creates a new sequence from a PHP array.  |
+| [[fromValues()|Enumerable.fromValues()-method]]  | Creates a new sequence from a list of values.  |
+| [[range()|Enumerable.range()-method]]  | Generates a new sequence of numbers within a specified range.  |
+| [[repeat()|Enumerable.repeat()-method]]  | Generates a new sequence that contains one repeated value or object.  |
+
 ## IDictionary
 
 ### Methods
@@ -54,17 +66,4 @@
 | [[toArray()|IEnumerable.toArray()-method]]  | Converts that sequence to a new PHP array.  |
 | [[toDictionary()|IEnumerable.toDictionary()-method]]  | Converts that sequence to a new PHP array that is similar to a hashtable / dictionary.  |
 | [[where()|IEnumerable.where()-method]]  | Filters the elements of that sequence.  |
-
-## Enumerable
-
-### Methods
-
-| Name  | Description  |
-| ------------- | ------------- |
-| [[createEmpty()|Enumerable.createEmpty()-method]]  | Creates a new empty sequence.  |
-| [[fromArray()|Enumerable.fromArray()-method]]  | Creates a new sequence from a PHP array.  |
-| [[fromValues()|Enumerable.fromValues()-method]]  | Creates a new sequence from a list of values.  |
-| [[range()|Enumerable.range()-method]]  | Generates a new sequence of numbers within a specified range.  |
-| [[repeat()|Enumerable.repeat()-method]]  | Generates a new sequence that contains one repeated value or object.  |
-
 
