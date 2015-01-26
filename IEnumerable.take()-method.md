@@ -1,0 +1,32 @@
+# IEnumerable->take($count) method
+
+Takes a number of elements (s. [Take()](https://msdn.microsoft.com/en-us/library/bb503062%28v=vs.100%29.aspx)).
+
+## Syntax
+
+```php
+public IEnumerable take(int $count);
+```
+
+## Parameters
+
+| Name  | Type  | Description  |
+| ------------- | ------------- | ------------- |
+| $count  | int  | The number of elements to take.  |
+
+## Result
+
+The new sequence.
+
+## Examples
+
+```php
+use \System\Linq;
+
+$seq = Enumerable::fromValues(239, 5979, 1);
+
+foreach ($seq->take(2) as $item) {
+    // [0] 239
+    // [1] 5979
+}
+```
