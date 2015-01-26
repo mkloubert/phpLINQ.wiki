@@ -37,5 +37,5 @@ $a3 = $dict[2];    // (null)
 $a4 = $dict[3];    // array('a', 'b')
 $a5 = $dict[4];    // 59.1979
 $a6 = $dict[5];    // (true)
-$a7 = $dict[6];    // \stdClass() instance
+$a7 = $dict[6];    // stdClass instance
 ```
