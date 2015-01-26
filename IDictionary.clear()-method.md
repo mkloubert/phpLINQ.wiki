@@ -8,10 +8,6 @@ Removes all entries (s. [Clear()](https://msdn.microsoft.com/en-us/library/syste
 public function clear();
 ```
 
-## Result
-
-The dictionary instance itself.
-
 ## Examples
 
 ```php
