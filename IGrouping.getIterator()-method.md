@@ -10,7 +10,7 @@ public IEnumerable getIterator();
 
 ## Result
 
-Thesequence with the elements of that group.
+The sequence with the elements of that group.
 
 ## Examples
 
