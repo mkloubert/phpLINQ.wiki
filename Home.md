@@ -64,6 +64,16 @@ class Enumerable implements IDictionary;
 | [[range()|Enumerable.range()-method]]  | Generates a new sequence of numbers within a specified range.  |
 | [[repeat()|Enumerable.repeat()-method]]  | Generates a new sequence that contains one repeated value or object.  |
 
+### Grouping
+
+Group of elements.
+
+#### Syntax
+
+```php
+class Grouping extends IGrouping;
+```
+
 ### IDictionary
 
 Implementation of [.NET IDictionary](https://msdn.microsoft.com/en-us/library/system.collections.idictionary%28v=vs.110%29.aspx) interface.
@@ -146,13 +156,3 @@ interface IGrouping extends \Countable, \IteratorAggregate;
 | [[count()|IGrouping.count()-method]]  | Gets the number of elements of that group.  |
 | [[getIterator()|IGrouping.getIterator()-method]]  | Gets the sequence with the elements of that group. This is useful to use LINQ with the elements of that group (s. _IEnumerable_).  |
 | [[key()|IGrouping.key()-method]]  | Gets the key value of that group.  |
-
-### Grouping
-
-Group of elements.
-
-#### Syntax
-
-```php
-class Grouping extends IGrouping;
-```
