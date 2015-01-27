@@ -143,6 +143,7 @@ interface IGrouping extends \Countable, \IteratorAggregate;
 
 | Name  | Description  |
 | ------------- | ------------- |
+| [[count()|IGrouping.count()-method]]  | Gets the number of elements of that group.  |
 | [[getIterator()|IGrouping.getIterator()-method]]  | Gets the sequence with the elements of that group. This is useful to use LINQ with the elements of that group (s. _IEnumerable_).  |
 | [[key()|IGrouping.key()-method]]  | Gets the key value of that group.  |
 
