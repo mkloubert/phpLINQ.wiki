@@ -2,7 +2,7 @@
 
 Gets the sequence with the elements of that group.
 
-This is useful to get a sequence with LINQ support (IEnumerable).
+This is useful to use LINQ with the elements of that group.
 
 ## Syntax
 
