@@ -6,10 +6,11 @@ Include class files manually or via [autoloader](http://php.net/manual/en/langua
 
 ```php
 require_once './System/Collections/Generic/IEnumerable.php';
-require_once './System/Collections/Generic/EnumerableBase.php';
 require_once './System/Collections/Generic/EnumerableException.php';
-require_once './System/Collections/DictionaryEntry.php';
+require_once './System/Collections/Generic/IGrouping.php';
 require_once './System/Collections/IDictionary.php';
+require_once './System/Collections/Generic/EnumerableBase.php';
+require_once './System/Collections/DictionaryEntry.php';
 require_once './System/Collections/Dictionary.php';
 require_once './System/Linq/Enumerable.php';
 ```
@@ -128,3 +129,29 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[toDictionary()|IEnumerable.toDictionary()-method]]  | Converts that sequence to a hashtable / dictionary.  |
 | [[where()|IEnumerable.where()-method]]  | Filters the elements of that sequence.  |
 
+### IGrouping
+
+Implementation of [.NET IGrouping](https://msdn.microsoft.com/en-us/library/vstudio/bb344977%28v=vs.100%29.aspx) interface.
+
+#### Syntax
+
+```php
+interface IGrouping extends \Countable, \IteratorAggregate;
+```
+
+#### Methods
+
+| Name  | Description  |
+| ------------- | ------------- |
+| [[getIterator()|IGrouping.getIterator()-method]]  | Gets the sequence with the elements of that group. This is useful to use LINQ with the elements of that group (s. _IEnumerable_).  |
+| [[key()|IGrouping.key()-method]]  | Gets the key value of that group.  |
+
+### Grouping
+
+Group of elements.
+
+#### Syntax
+
+```php
+class Grouping extends IGrouping;
+```
