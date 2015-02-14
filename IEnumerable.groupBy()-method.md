@@ -43,7 +43,7 @@ $grps = $seq->groupBy(function($i) {
                               return 'number';
                           }
 
-                          if (is_empty($i)) {
+                          if (empty($i)) {
                               return 'empty';
                           }
 
