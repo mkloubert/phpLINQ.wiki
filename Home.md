@@ -122,6 +122,7 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[contains()|IEnumerable.contains()-method]]  | Determines whether the sequence contains a specified element.  |
 | [[count()|IEnumerable.count()-method]]  | Gets the number of elements of that sequence.  |
 | [[firstOrDefault()|IEnumerable.firstOrDefault()-method]]  | Returns the first element of the sequence, or a default value if no element is found.  |
+| [[groupBy()|IEnumerable.groupBy()-method]]  | Groups the elements of the current sequence.  |
 | [[lastOrDefault()|IEnumerable.lastOrDefault()-method]]  | Returns the last element of the sequence, or a default value if no element is found.  |
 | [[max()|IEnumerable.max()-method]]  | Gets the maximum value of that sequence.  |
 | [[min()|IEnumerable.min()-method]]  | Gets the minimum value of that sequence.  |
