@@ -54,6 +54,7 @@ $grps = $seq->groupBy(function($i) {
                           return 'other';
                       });
 
+// enumerate groups
 foreach ($grps as $g) {
     // [0] 'other'
     // [1] 'number'
