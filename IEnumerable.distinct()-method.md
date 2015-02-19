@@ -1,6 +1,6 @@
 # IEnumerable->distinct([$comparer]) method
 
-Returns a distinct version of that sequence (s. [Distinct()](https://msdn.microsoft.com/en-us/library/vstudio/bb299233%28v=vs.100%29.aspx)).
+Returns a distincted version of that sequence (s. [Distinct()](https://msdn.microsoft.com/en-us/library/vstudio/bb299233%28v=vs.100%29.aspx)).
 
 ## Syntax
 
