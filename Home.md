@@ -121,6 +121,7 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[concat()|IEnumerable.concat()-method]]  | Concatenates that sequence with another.  |
 | [[contains()|IEnumerable.contains()-method]]  | Determines whether the sequence contains a specified element.  |
 | [[count()|IEnumerable.count()-method]]  | Gets the number of elements of that sequence.  |
+| [[distinct()|IEnumerable.distinct()-method]]  | Returns a distinct sequence.  |
 | [[firstOrDefault()|IEnumerable.firstOrDefault()-method]]  | Returns the first element of the sequence, or a default value if no element is found.  |
 | [[groupBy()|IEnumerable.groupBy()-method]]  | Groups the elements of the current sequence.  |
 | [[lastOrDefault()|IEnumerable.lastOrDefault()-method]]  | Returns the last element of the sequence, or a default value if no element is found.  |
@@ -131,6 +132,7 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[reset()|IEnumerable.reset()-method]]  | Same as [rewind()](http://php.net/manual/en/iterator.rewind.php).  |
 | [[select()|IEnumerable.select()-method]]  | Projects each element of that sequence to a new value.  |
 | [[selectMany()|IEnumerable.selectMany()-method]]  | Projects each element (that have to be iterators or arrays) of that sequence to a new sequence and flattens the resulting sequences into one sequence.  |
+| [[singleOrDefault()|IEnumerable.singleOrDefault()-method]]  | Returns the one and only element of the sequence, or a default value if no element is found. If more than one element is found, an exception is thrown.  |
 | [[skip()|IEnumerable.skip()-method]]  | Skips a number of elements.  |
 | [[skipWhile()|IEnumerable.skipWhile()-method]]  | Bypasses elements in that sequence as long as a specified condition is true and then returns the remaining elements.  |
 | [[sum()|IEnumerable.sum()-method]]  | Calculates the sum of all elements of that sequence.  |
