@@ -1,0 +1,42 @@
+# IEnumerable->sequenceEqual($second [, $comparer]) method
+
+Checks if the items of that sequence are all equal with the items of another one (s. [SequenceEqual()](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.enumerable.sequenceequal%28v=vs.100%29.aspx)).
+
+## Syntax
+
+```php
+public bool sequenceEqual(Traversable $second [, callable $comparer]);
+```
+
+## Parameters
+
+| Name  | Type  | Description  |
+| ------------- | ------------- | ------------- |
+| $second  | Traversable  | The other sequence.  |
+| $comparer  | callable  | [OPTIONAL] The custom item comparer to use.  |
+
+## Result
+
+`TRUE` if sequences and its contents are equal; otherwise `FALSE`.
+
+## Examples
+
+```php
+use \System\Linq;
+
+$seq1_L = Enumerable::fromValues(1, 2, 3);
+$seq1_R = Enumerable::fromValues(1, 2, 3);
+
+$seq2_L = Enumerable::fromValues(1, 2, 3);
+$seq2_R = Enumerable::fromValues(1, 2);
+
+$seq3_L = Enumerable::fromValues(1, 2, 3);
+$seq3_R = Enumerable::fromValues('1', '2', '3');
+
+// (true)
+$a1 = $seq1_L->sequenceEqual($seq1_R);
+// (false)
+$a2 = $seq2_L->sequenceEqual($seq2_R);
+// (true)
+$a3 = $seq3_L->sequenceEqual($seq3_R);
+```
