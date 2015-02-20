@@ -148,6 +148,8 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[singleOrDefault()|IEnumerable.singleOrDefault()-method]]  | Returns the one and only element of the sequence, or a default value if no element is found. If more than one element is found, an exception is thrown.  |
 | [[skip()|IEnumerable.skip()-method]]  | Skips a number of elements.  |
 | [[skipWhile()|IEnumerable.skipWhile()-method]]  | Bypasses elements in that sequence as long as a specified condition is true and then returns the remaining elements.  |
+| [[stringConcat()|IEnumerable.stringConcat()-method]]  | Concats the elements of that sequence to one string.  |
+| [[stringJoin()|IEnumerable.stringJoin()-method]]  | Joins the elements of that sequence to one string.  |
 | [[sum()|IEnumerable.sum()-method]]  | Calculates the sum of all elements of that sequence.  |
 | [[take()|IEnumerable.take()-method]]  | Takes a number of elements.  |
 | [[takeWhile()|IEnumerable.takeWhile()-method]]  | Takes elements in that sequence as long as a specified condition is true.  |
