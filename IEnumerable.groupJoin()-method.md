@@ -59,6 +59,7 @@ $pets = array(new Pet("Gina"     , $persons[1]),
               new Pet("Schnuffel", $persons[2]),
               new Pet("WauWau"   , $persons[0]),
               new Pet("Lulu"     , $persons[3]),
+              new Pet("Sparky"   , $persons[0]),
               new Pet("Asta"     , $persons[1]));
 
 $personSeq = Enumerable::fromArray($persons);
@@ -74,7 +75,7 @@ $joined = $personSeq->join($petSeq,
                            });
 
 foreach ($joined as $item) {
-    // [0] 'Owner: Tanja; Pets: 1'
+    // [0] 'Owner: Tanja; Pets: 2'
     // [1] 'Owner: Marcel; Pets: 3'
     // [2] 'Owner: Yvonne; Pets: 1'
     // [3] 'Owner: Josefine; Pets: 1'
