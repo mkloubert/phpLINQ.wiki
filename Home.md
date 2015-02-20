@@ -149,7 +149,9 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[takeWhile()|IEnumerable.takeWhile()-method]]  | Takes elements in that sequence as long as a specified condition is true.  |
 | [[toArray()|IEnumerable.toArray()-method]]  | Converts that sequence to a new PHP array.  |
 | [[toDictionary()|IEnumerable.toDictionary()-method]]  | Converts that sequence to a hashtable / dictionary.  |
+| [[union()|IEnumerable.union()-method]]  | Produces the union of that sequence and another.  |
 | [[where()|IEnumerable.where()-method]]  | Filters the elements of that sequence.  |
+| [[zip()|IEnumerable.zip()-method]]  | Applies a specified function to the corresponding elements of that sequence and another, producing a sequence of the results.  |
 
 ### IGrouping
 
