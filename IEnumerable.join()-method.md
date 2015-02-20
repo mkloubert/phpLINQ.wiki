@@ -54,7 +54,7 @@ $persons = array(new Person("Tanja"),
                  new Person("Yvonne"));
 
 $pets = array(new Pet("Gina"     , $persons[1]),
-              new Pet("Schnuffi" , $persons[0]),
+              new Pet("Schnuffi" , $persons[1]),
               new Pet("Schnuffel", $persons[2]),
               new Pet("WauWau"   , $persons[0]));
 
@@ -71,9 +71,9 @@ $joined = $personSeq->join($petSeq,
                            });
 
 foreach ($joined as $item) {
-    // [0] 'Owner: Tanja; Pet: Schnuffi'
-    // [1] 'Owner: Tanja; Pet: WauWau'
-    // [2] 'Owner: Marcel; Pet: Gina'
+    // [0] 'Owner: Tanja; Pet: WauWau'
+    // [1] 'Owner: Marcel; Pet: Gina'
+    // [2] 'Owner: Marcel; Pet: Schnuffi'
     // [3] 'Owner: Yvonne; Pet: Schnuffel'
 }
 ```
