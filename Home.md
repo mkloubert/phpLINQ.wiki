@@ -124,10 +124,10 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[defaultIfEmpty()|IEnumerable.defaultIfEmpty()-method]]  | Returns the elements of the sequence or a sequence with default values if the current sequence is empty.  |
 | [[distinct()|IEnumerable.distinct()-method]]  | Returns a distinct sequence.  |
 | [[elementAtOrDefault()|IEnumerable.elementAtOrDefault()-method]]  | Returns a value at a specific position or a default value if not found.  |
-| [[except()|IEnumerable.except()-method]]  | Produces the difference between that sequence and another.  |
+| [[except()|IEnumerable.except()-method]]  | Produces the set difference between that sequence and another.  |
 | [[firstOrDefault()|IEnumerable.firstOrDefault()-method]]  | Returns the first element of the sequence, or a default value if no element is found.  |
 | [[groupBy()|IEnumerable.groupBy()-method]]  | Groups the elements of the current sequence.  |
-| [[intersect()|IEnumerable.intersect()-method]]  | Produces the intersection of that sequence and another.  |
+| [[intersect()|IEnumerable.intersect()-method]]  | Produces the set intersection of that sequence and another.  |
 | [[lastOrDefault()|IEnumerable.lastOrDefault()-method]]  | Returns the last element of the sequence, or a default value if no element is found.  |
 | [[max()|IEnumerable.max()-method]]  | Gets the maximum value of that sequence.  |
 | [[min()|IEnumerable.min()-method]]  | Gets the minimum value of that sequence.  |
@@ -149,7 +149,7 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[takeWhile()|IEnumerable.takeWhile()-method]]  | Takes elements in that sequence as long as a specified condition is true.  |
 | [[toArray()|IEnumerable.toArray()-method]]  | Converts that sequence to a new PHP array.  |
 | [[toDictionary()|IEnumerable.toDictionary()-method]]  | Converts that sequence to a hashtable / dictionary.  |
-| [[union()|IEnumerable.union()-method]]  | Produces the union of that sequence and another.  |
+| [[union()|IEnumerable.union()-method]]  | Produces the set union of that sequence and another.  |
 | [[where()|IEnumerable.where()-method]]  | Filters the elements of that sequence.  |
 | [[zip()|IEnumerable.zip()-method]]  | Applies a specified function to the corresponding elements of that sequence and another, producing a sequence of the results.  |
 
