@@ -6,7 +6,8 @@ Correlates the elements of that sequence and another based on matching keys (s. 
 
 ```php
 public IEnumerable join(Traversable $inner,
-                        callable $outerKeySelector, callable $innerKeySelector,
+                        callable $outerKeySelector,
+                        callable $innerKeySelector,
                         callable $resultSelector
                         [, callable $keyComparer]);
 ```
@@ -65,7 +66,8 @@ $joined = $personSeq->join($petSeq,
                            function($pet) { return $pet->Owner->Name; },
                            function($person, $pet) {
                                return sprintf('Owner: %s; Pet: %s',
-                                              $person->Name, $pet->Name);
+                                              $person->Name,
+                                              $pet->Name);
                            });
 
 foreach ($joined as $item) {
