@@ -124,7 +124,7 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[defaultIfEmpty()|IEnumerable.defaultIfEmpty()-method]]  | Returns the elements of the sequence or a sequence with default values if the current sequence is empty.  |
 | [[distinct()|IEnumerable.distinct()-method]]  | Returns a distinct sequence.  |
 | [[elementAtOrDefault()|IEnumerable.elementAtOrDefault()-method]]  | Returns a value at a specific position or a default value if not found.  |
-| [[except()|IEnumerable.except()-method]]  | Produces the difference of that sequence and another.  |
+| [[except()|IEnumerable.except()-method]]  | Produces the difference between that sequence and another.  |
 | [[firstOrDefault()|IEnumerable.firstOrDefault()-method]]  | Returns the first element of the sequence, or a default value if no element is found.  |
 | [[groupBy()|IEnumerable.groupBy()-method]]  | Groups the elements of the current sequence.  |
 | [[intersect()|IEnumerable.intersect()-method]]  | Produces the intersection of that sequence and another.  |
