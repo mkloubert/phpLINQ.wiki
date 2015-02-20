@@ -63,9 +63,9 @@ $seq3_L = Enumerable::fromValues(1, 2, 3);
 $seq3_R = Enumerable::fromValues('10', '20', '30');
 
 // (true)
-$a1 = $seq1_L->sequenceEqual($seq1_R);
+$a1 = $seq1_L->sequenceEqual($seq1_R, $comparer);
 // (false)
-$a2 = $seq2_L->sequenceEqual($seq2_R);
+$a2 = $seq2_L->sequenceEqual($seq2_R, $comparer);
 // (true)
-$a3 = $seq3_L->sequenceEqual($seq3_R);
+$a3 = $seq3_L->sequenceEqual($seq3_R, $comparer);
 ```
