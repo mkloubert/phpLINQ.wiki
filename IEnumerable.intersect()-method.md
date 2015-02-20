@@ -1,6 +1,6 @@
 # IEnumerable->intersect($second [, $comparer]) method
 
-Produces the intersection of that sequence and another (s. [Intersect()](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.intersect%28v=vs.110%29.aspx)).
+Produces the set intersection of that sequence and another (s. [Intersect()](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.intersect%28v=vs.110%29.aspx)).
 
 ## Syntax
 
