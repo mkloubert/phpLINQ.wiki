@@ -131,8 +131,10 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[min()|IEnumerable.min()-method]]  | Gets the minimum value of that sequence.  |
 | [[multiply()|IEnumerable.multiply()-method]]  | Multiplies all values of that sequence.  |
 | [[ofType()|IEnumerable.ofType()-method]]  | Filters all elements of the sequence with a specific type.  |
+| [[order()|IEnumerable.order()-method]]  | Sorts the sequence in ascending order by using the elements as sort values.  |
 | [[orderBy()|IEnumerable.orderBy()-method]]  | Sorts the sequence in ascending order.  |
 | [[orderByDescending()|IEnumerable.orderByDescending()-method]]  | Sorts the sequence in descending order.  |
+| [[orderDescending()|IEnumerable.orderDescending()-method]]  | Sorts the sequence in decending order by using the elements as sort values.  |
 | [[product()|IEnumerable.multiply()-method]]  | Multiplies all values of that sequence.  |
 | [[reset()|IEnumerable.reset()-method]]  | Same as [rewind()](http://php.net/manual/en/iterator.rewind.php).  |
 | [[select()|IEnumerable.select()-method]]  | Projects each element of that sequence to a new value.  |
