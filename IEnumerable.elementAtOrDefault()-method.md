@@ -35,6 +35,5 @@ $res2 = $seq1->reset()
              ->elementAtOrDefault(3, 'TM');
 
 // 'MK'
-$res3 = $seq2->reset()
-             ->elementAtOrDefault(0, 'MK');
+$res3 = $seq2->elementAtOrDefault(0, 'MK');
 ```
