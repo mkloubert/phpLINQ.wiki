@@ -1,6 +1,6 @@
 # IEnumerable->stringJoin($separator, [$selector]) method
 
-Join the elements of that sequence to one string.
+Joins the elements of that sequence to one string.
 
 ## Syntax
 
