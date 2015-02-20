@@ -127,6 +127,7 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[except()|IEnumerable.except()-method]]  | Produces the difference between that sequence and another.  |
 | [[firstOrDefault()|IEnumerable.firstOrDefault()-method]]  | Returns the first element of the sequence, or a default value if no element is found.  |
 | [[groupBy()|IEnumerable.groupBy()-method]]  | Groups the elements of the current sequence.  |
+| [[groupJoin()|IEnumerable.groupJoin()-method]]  | Correlates the elements of that sequence and another based on matching keys and groups them.  |
 | [[intersect()|IEnumerable.intersect()-method]]  | Produces the set intersection of that sequence and another.  |
 | [[join()|IEnumerable.join()-method]]  | Correlates the elements of that sequence and another based on matching keys.  |
 | [[lastOrDefault()|IEnumerable.lastOrDefault()-method]]  | Returns the last element of the sequence, or a default value if no element is found.  |
