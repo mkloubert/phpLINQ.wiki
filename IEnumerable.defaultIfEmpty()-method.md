@@ -1,18 +1,18 @@
-# IEnumerable->defaultIfEmpty([$defValue]) method
+# IEnumerable->defaultIfEmpty($...) method
 
-Returns the elements of the sequence or a sequence with a single default value if the current sequence is empty (s. [DefaultIfEmpty()](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.enumerable.defaultifempty%28v=vs.100%29.aspx)).
+Returns the elements of the sequence or a sequence with default values if the current sequence is empty (s. [DefaultIfEmpty()](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.enumerable.defaultifempty%28v=vs.100%29.aspx)).
 
 ## Syntax
 
 ```php
-public IEnumerable elementAtOrDefault([mixed $defValue]);
+public IEnumerable defaultIfEmpty([mixed $val1 [, mixed $... ]]);
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $defValue  | mixed  | [OPTIONAL] The item to return if sequence is empty. DEFAULT value is `NULL`.  |
+| $...  | mixed  | [OPTIONAL] The list of default values.  |
 
 ## Result
 
@@ -27,10 +27,10 @@ $seq1 = Enumerable::fromValues(1, 2, 3);
 $seq2 = Enumerable::createEmpty();
 
 // [1, 2, 3]
-$a1 = $seq1->defaultIfEmpty('TM')
+$a1 = $seq1->defaultIfEmpty('TM', 'MK')
            ->toArray();
 
-// ['TM']
-$a2 = $seq2->defaultIfEmpty('TM')
+// ['TM', 'MK']
+$a2 = $seq2->defaultIfEmpty('TM', 'MK')
            ->toArray();
 ```
