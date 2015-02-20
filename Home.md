@@ -121,7 +121,9 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[concat()|IEnumerable.concat()-method]]  | Concatenates that sequence with another.  |
 | [[contains()|IEnumerable.contains()-method]]  | Determines whether the sequence contains a specified element.  |
 | [[count()|IEnumerable.count()-method]]  | Gets the number of elements of that sequence.  |
+| [[defaultIfEmpty()|IEnumerable.defaultIfEmpty()-method]]  | Returns the elements of the sequence or a sequence with default values if the current sequence is empty.  |
 | [[distinct()|IEnumerable.distinct()-method]]  | Returns a distinct sequence.  |
+| [[elementAtOrDefault()|IEnumerable.elementAtOrDefault()-method]]  | Returns a value at a specific position or a default value if not found.  |
 | [[firstOrDefault()|IEnumerable.firstOrDefault()-method]]  | Returns the first element of the sequence, or a default value if no element is found.  |
 | [[groupBy()|IEnumerable.groupBy()-method]]  | Groups the elements of the current sequence.  |
 | [[lastOrDefault()|IEnumerable.lastOrDefault()-method]]  | Returns the last element of the sequence, or a default value if no element is found.  |
@@ -129,6 +131,7 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[min()|IEnumerable.min()-method]]  | Gets the minimum value of that sequence.  |
 | [[multiply()|IEnumerable.multiply()-method]]  | Multiplies all values of that sequence.  |
 | [[ofType()|IEnumerable.ofType()-method]]  | Filters all elements of the sequence with a specific type.  |
+| [[product()|IEnumerable.multiply()-method]]  | Multiplies all values of that sequence.  |
 | [[reset()|IEnumerable.reset()-method]]  | Same as [rewind()](http://php.net/manual/en/iterator.rewind.php).  |
 | [[select()|IEnumerable.select()-method]]  | Projects each element of that sequence to a new value.  |
 | [[selectMany()|IEnumerable.selectMany()-method]]  | Projects each element (that have to be iterators or arrays) of that sequence to a new sequence and flattens the resulting sequences into one sequence.  |
