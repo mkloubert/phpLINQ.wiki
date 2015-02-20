@@ -128,6 +128,7 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[firstOrDefault()|IEnumerable.firstOrDefault()-method]]  | Returns the first element of the sequence, or a default value if no element is found.  |
 | [[groupBy()|IEnumerable.groupBy()-method]]  | Groups the elements of the current sequence.  |
 | [[intersect()|IEnumerable.intersect()-method]]  | Produces the set intersection of that sequence and another.  |
+| [[join()|IEnumerable.join()-method]]  | Correlates the elements of that sequence and another based on matching keys.  |
 | [[lastOrDefault()|IEnumerable.lastOrDefault()-method]]  | Returns the last element of the sequence, or a default value if no element is found.  |
 | [[max()|IEnumerable.max()-method]]  | Gets the maximum value of that sequence.  |
 | [[min()|IEnumerable.min()-method]]  | Gets the minimum value of that sequence.  |
