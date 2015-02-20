@@ -21,6 +21,8 @@ public bool sequenceEqual(Traversable $second [, callable $comparer]);
 
 ## Examples
 
+### Default comparison
+
 ```php
 use \System\Linq;
 
@@ -32,6 +34,33 @@ $seq2_R = Enumerable::fromValues(1, 2);
 
 $seq3_L = Enumerable::fromValues(1, 2, 3);
 $seq3_R = Enumerable::fromValues('1', '2', '3');
+
+// (true)
+$a1 = $seq1_L->sequenceEqual($seq1_R);
+// (false)
+$a2 = $seq2_L->sequenceEqual($seq2_R);
+// (true)
+$a3 = $seq3_L->sequenceEqual($seq3_R);
+```
+
+### Custom comparer
+
+```php
+use \System\Linq;
+
+$comparer = function($x, $y) {
+    return floatval($x) ==
+           (floatval($y) / 10.0);
+};
+
+$seq1_L = Enumerable::fromValues(1, 2, 3);
+$seq1_R = Enumerable::fromValues(10, 20, 30);
+
+$seq2_L = Enumerable::fromValues(1, 2, 3);
+$seq2_R = Enumerable::fromValues(10, 20);
+
+$seq3_L = Enumerable::fromValues(1, 2, 3);
+$seq3_R = Enumerable::fromValues('10', '20', '30');
 
 // (true)
 $a1 = $seq1_L->sequenceEqual($seq1_R);
