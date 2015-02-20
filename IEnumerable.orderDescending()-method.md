@@ -25,7 +25,7 @@ The ordered sequence.
 ```php
 $seq = Enumerable::values(2, 3, 1);
 
-// [1, 2, 3]
+// [3, 2, 1]
 $a = $seq->orderDescending()
          ->toArray();
 ```
@@ -35,7 +35,7 @@ $a = $seq->orderDescending()
 ```php
 $seq = Enumerable::values('2', '3', '1');
 
-// ['3', '2', '1']
+// ['1', '2', '3']
 $a = $seq->orderDescending(function($x, $y) { return strcmp($x, $y) * 1; })
          ->toArray();
 ```
