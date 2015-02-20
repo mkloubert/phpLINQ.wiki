@@ -1,6 +1,6 @@
 # IEnumerable->except($second [, $comparer]) method
 
-Produces the difference of that sequence and another (s. [Except()](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.enumerable.except%28v=vs.100%29.aspx)).
+Produces the difference between that sequence and another (s. [Except()](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.enumerable.except%28v=vs.100%29.aspx)).
 
 ## Syntax
 
