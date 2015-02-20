@@ -22,6 +22,6 @@ $seq = Enumerable::fromValues(5979, 'TM', null);
 // 3
 $a1 = $seq->count();
 
-// other way to di this
+// other way to do this
 $a2 = count($seq->reset());
 ```
