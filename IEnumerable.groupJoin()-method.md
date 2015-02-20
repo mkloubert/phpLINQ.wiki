@@ -69,15 +69,15 @@ $joined = $personSeq->groupJoin($petSeq,
                                 function($person) { return $person->Name; },
                                 function($pet) { return $pet->Owner->Name; },
                                 function($person, $pets) {
-                                    return sprintf('Owner: %s; Pets: %s',
+                                    return sprintf('Owner: %s; Pets: "%s"',
                                                    $person->Name,
-                                                   count($pets));
+                                                   $pets->stringJoin('", "'));
                                 });
 
 foreach ($joined as $item) {
-    // [0] 'Owner: Tanja; Pets: 2'
-    // [1] 'Owner: Marcel; Pets: 3'
-    // [2] 'Owner: Yvonne; Pets: 1'
-    // [3] 'Owner: Josefine; Pets: 1'
+    // [0] 'Owner: Tanja; Pets: "WauWau", "Sparky"'
+    // [1] 'Owner: Marcel; Pets: "Gina", "Schnuffi", "Asta"'
+    // [2] 'Owner: Yvonne; Pets: "Schnuffel"'
+    // [3] 'Owner: Josefine; Pets: "Lulu"'
 }
 ```
