@@ -65,14 +65,14 @@ $pets = array(new Pet("Gina"     , $persons[1]),
 $personSeq = Enumerable::fromArray($persons);
 $petSeq    = Enumerable::fromArray($pets);
 
-$joined = $personSeq->join($petSeq,
-                           function($person) { return $person->Name; },
-                           function($pet) { return $pet->Owner->Name; },
-                           function($person, $pets) {
-                               return sprintf('Owner: %s; Pets: %s',
-                                              $person->Name,
-                                              count($pets));
-                           });
+$joined = $personSeq->groupJoin($petSeq,
+                                function($person) { return $person->Name; },
+                                function($pet) { return $pet->Owner->Name; },
+                                function($person, $pets) {
+                                    return sprintf('Owner: %s; Pets: %s',
+                                                   $person->Name,
+                                                   count($pets));
+                                });
 
 foreach ($joined as $item) {
     // [0] 'Owner: Tanja; Pets: 2'
