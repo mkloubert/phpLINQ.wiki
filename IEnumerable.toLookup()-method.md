@@ -56,8 +56,7 @@ $pets = array(new Pet("Gina"     , $persons[1]),
               new Pet("Sparky"   , $persons[0]),
               new Pet("Asta"     , $persons[1]));
 
-$personSeq = Enumerable::fromArray($persons);
-$petSeq    = Enumerable::fromArray($pets);
+$petSeq = Enumerable::fromArray($pets);
 
 $lu = $petSeq->toLookup(function($orgKey, $pet) {
                             return $pet->Owner->Name;
