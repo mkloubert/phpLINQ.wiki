@@ -1,6 +1,6 @@
 # IDictionary->containsKey($key) method
 
-Checks if a key exists (s. [Clear()](https://msdn.microsoft.com/en-us/library/system.collections.idictionary.clear%28v=vs.110%29.aspx)).
+Checks if a key exists (s. [ContainsKey()](https://msdn.microsoft.com/en-us/library/htszx2dy%28v=vs.110%29.aspx)).
 
 ## Syntax
 
