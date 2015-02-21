@@ -66,8 +66,8 @@ $personSeq = Enumerable::fromArray($persons);
 $petSeq    = Enumerable::fromArray($pets);
 
 $joined = $personSeq->groupJoin($petSeq,
-                                function($person) { return $person->Name; },
-                                function($pet) { return $pet->Owner->Name; },
+                                function($key, $person) { return $person->Name; },
+                                function($key, $pet) { return $pet->Owner->Name; },
                                 function($person, $pets) {
                                     $petList = $pets->stringJoin(
                                         '", "',
