@@ -195,6 +195,7 @@ interface ILookup extends \Countable, \ArrayAccess, IEnumerable;
 | Name  | Description  |
 | ------------- | ------------- |
 | [[count()|ILookup.count()-method]]  | Gets the number of groups the lookup contains.  |
+| [[containsKey()|ILookup.containsKey()-method]]  | Checks if a key exists.  |
 
 ### Lookup
 
