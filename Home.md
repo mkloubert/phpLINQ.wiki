@@ -9,6 +9,7 @@ require_once './System/Collections/Generic/IEnumerable.php';
 require_once './System/Collections/Generic/EnumerableException.php';
 require_once './System/Collections/Generic/IGrouping.php';
 require_once './System/Collections/IDictionary.php';
+require_once './System/Linq/ILookup.php';
 require_once './System/Collections/Generic/EnumerableBase.php';
 require_once './System/Collections/DictionaryEntry.php';
 require_once './System/Collections/Dictionary.php';
