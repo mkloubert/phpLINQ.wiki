@@ -65,8 +65,8 @@ $personSeq = Enumerable::fromArray($persons);
 $petSeq    = Enumerable::fromArray($pets);
 
 $joined = $personSeq->join($petSeq,
-                           function($person) { return $person->Name; },
-                           function($pet) { return $pet->Owner->Name; },
+                           function($orgKey, $person) { return $person->Name; },
+                           function($orgKey, $pet) { return $pet->Owner->Name; },
                            function($person, $pet) {
                                return sprintf('Owner: %s; Pet: %s',
                                               $person->Name,
