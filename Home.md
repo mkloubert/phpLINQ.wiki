@@ -13,6 +13,8 @@ require_once './System/Collections/Generic/EnumerableBase.php';
 require_once './System/Collections/DictionaryEntry.php';
 require_once './System/Collections/Dictionary.php';
 require_once './System/Linq/Enumerable.php';
+require_once './System/Linq/Grouping.php';
+require_once './System/Linq/Lookup.php';
 ```
 
 Create a sequence with methods that are similar to [LINQ extension methods](https://msdn.microsoft.com/en-us/library/system.linq.enumerable%28v=vs.100%29.aspx):
@@ -155,6 +157,7 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[takeWhile()|IEnumerable.takeWhile()-method]]  | Takes elements in that sequence as long as a specified condition is true.  |
 | [[toArray()|IEnumerable.toArray()-method]]  | Converts that sequence to a new PHP array.  |
 | [[toDictionary()|IEnumerable.toDictionary()-method]]  | Converts that sequence to a hashtable / dictionary.  |
+| [[toLookup()|IEnumerable.toLookup()-method]]  | Converts that sequence to a lookup object.  |
 | [[union()|IEnumerable.union()-method]]  | Produces the set union of that sequence and another.  |
 | [[where()|IEnumerable.where()-method]]  | Filters the elements of that sequence.  |
 | [[zip()|IEnumerable.zip()-method]]  | Applies a specified function to the corresponding elements of that sequence and another, producing a sequence of the results.  |
