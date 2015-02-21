@@ -38,16 +38,16 @@ $seq = Enumerable::fromValues(true, 5979, '', 'TM', false, '23979', 'MK', null);
 // [string]
 //   - 'TM'
 //   - 'MK'
-$grps = $seq->groupBy(function($i) {
-                          if (is_numeric($i)) {
+$grps = $seq->groupBy(function($key, $item) {
+                          if (is_numeric($item)) {
                               return 'number';
                           }
 
-                          if (empty($i)) {
+                          if (empty($item)) {
                               return 'empty';
                           }
 
-                          if (is_string($i)) {
+                          if (is_string($item)) {
                               return 'string';
                           }
 
