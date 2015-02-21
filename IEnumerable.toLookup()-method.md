@@ -69,7 +69,7 @@ $cnt = count($lu);
 // all are (true)
 $e1 = isset($lu['Marcel']);
 $e2 = $lu->offsetExists('Yvonne');
-$e3 = $lu->contains('Tanja');
+$e3 = $lu->containsKey('Tanja');
 $e4 = isset($lu['Josefine']);
 
 // (false)
