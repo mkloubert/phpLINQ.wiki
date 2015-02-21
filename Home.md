@@ -179,3 +179,19 @@ interface IGrouping extends \Countable, \IteratorAggregate;
 | [[count()|IGrouping.count()-method]]  | Gets the number of elements of that group.  |
 | [[getIterator()|IGrouping.getIterator()-method]]  | Gets the sequence with the elements of that group. This is useful to use LINQ with the elements of that group (s. _IEnumerable_).  |
 | [[key()|IGrouping.key()-method]]  | Gets the key value of that group.  |
+
+### ILookup
+
+Implementation of [.NET ILookup](https://msdn.microsoft.com/en-us/library/bb534291%28v=vs.110%29.aspx) interface.
+
+#### Syntax
+
+```php
+interface ILookup extends \Countable, \ArrayAccess, IEnumerable;
+```
+
+#### Methods
+
+| Name  | Description  |
+| ------------- | ------------- |
+| [[count()|ILookup.count()-method]]  | Gets the number of groups the lookup contains.  |
