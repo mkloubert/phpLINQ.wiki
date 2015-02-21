@@ -38,7 +38,7 @@ $seq = Enumerable::fromValues(true, 5979, '', 'TM', false, '23979', 'MK', null);
 // [string]
 //   - 'TM'
 //   - 'MK'
-$grps = $seq->groupBy(function($key, $item) {
+$grps = $seq->groupBy(function($orgKey, $item) {
                           if (is_numeric($item)) {
                               return 'number';
                           }
