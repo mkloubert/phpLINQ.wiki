@@ -195,3 +195,13 @@ interface ILookup extends \Countable, \ArrayAccess, IEnumerable;
 | Name  | Description  |
 | ------------- | ------------- |
 | [[count()|ILookup.count()-method]]  | Gets the number of groups the lookup contains.  |
+
+### Lookup
+
+Common implementation of _ILookup_ interface.
+
+#### Syntax
+
+```php
+class Lookup extends EnumerableBase implements ILookup;
+```
