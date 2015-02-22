@@ -1,4 +1,4 @@
-# IDictionary->add($item) method
+# IList->add($item) method
 
 Adds a new item (s. [Add()](https://msdn.microsoft.com/en-us/library/system.collections.ilist.add%28v=vs.110%29.aspx)).
 
