@@ -1,4 +1,4 @@
-# IList::addRange($items) method
+# IList->addRange($items) method
 
 Adds a range of items.
 
