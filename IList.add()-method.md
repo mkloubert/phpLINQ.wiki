@@ -28,6 +28,6 @@ $list = new Collection();
 $list->add('TM');
 $list->add('MK');
 
-$a1 = $list[0];    // 5979
-$a2 = $list[1];    // 23979
+$a1 = $list[0];    // TM
+$a2 = $list[1];    // MK
 ```
