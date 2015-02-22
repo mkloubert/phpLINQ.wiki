@@ -42,6 +42,8 @@ Common implementation of _IList_ interface.
 #### Syntax
 
 ```php
+namespace System\Collections;
+
 class Collection implements IList;
 ```
 
@@ -52,6 +54,8 @@ Common implementation of _IDictionary_ interface.
 #### Syntax
 
 ```php
+namespace System\Collections;
+
 class Dictionary implements IDictionary;
 ```
 
@@ -68,7 +72,11 @@ Common implementation of _IEnumerable_ interface.
 #### Syntax
 
 ```php
-class Enumerable implements IDictionary;
+namespace System\Linq;
+
+use \System\Collections\Generic\IEnumerable;
+
+class Enumerable implements IEnumerable;
 ```
 
 #### Methods
@@ -88,6 +96,8 @@ Group of elements.
 #### Syntax
 
 ```php
+namespace System\Linq;
+
 class Grouping extends IGrouping;
 ```
 
@@ -98,8 +108,11 @@ Implementation of [.NET IDictionary](https://msdn.microsoft.com/en-us/library/sy
 #### Syntax
 
 ```php
-interface IDictionary extends \ArrayAccess,
-                              \System\Collections\Generic\IEnumerable;
+namespace System\Collections;
+
+use \System\Collections\Generic\IEnumerable;
+
+interface IDictionary extends \ArrayAccess, IEnumerable;
 ```
 
 #### Methods
@@ -124,6 +137,8 @@ Implementation of [.NET IEnumerable](https://msdn.microsoft.com/en-us/library/sy
 #### Syntax
 
 ```php
+namespace System\Collections\Generic;
+
 interface IEnumerable extends \Countable, \Iterator;
 ```
 
@@ -185,6 +200,8 @@ Implementation of [.NET IGrouping](https://msdn.microsoft.com/en-us/library/vstu
 #### Syntax
 
 ```php
+namespace System\Linq;
+
 interface IGrouping extends \Countable, \IteratorAggregate;
 ```
 
@@ -203,8 +220,11 @@ Implementation of [.NET IList](https://msdn.microsoft.com/en-us/library/system.c
 #### Syntax
 
 ```php
-interface IList extends \ArrayAccess,
-                        \System\Collections\Generic\IEnumerable;
+namespace System\Collections;
+
+use \System\Collections\Generic\IEnumerable;
+
+interface IList extends \ArrayAccess, IEnumerable;
 ```
 
 #### Methods
@@ -232,6 +252,10 @@ Implementation of [.NET ILookup](https://msdn.microsoft.com/en-us/library/bb5342
 #### Syntax
 
 ```php
+namespace System\Linq;
+
+use \System\Collections\Generic\IEnumerable;
+
 interface ILookup extends \Countable, \ArrayAccess, IEnumerable;
 ```
 
@@ -249,6 +273,8 @@ Describes a set collection.
 #### Syntax
 
 ```php
+namespace System\Collections\Generic;
+
 interface ISet extends IEnumerable;
 ```
 
@@ -269,6 +295,8 @@ Common implementation of _ILookup_ interface.
 #### Syntax
 
 ```php
+namespace System\Linq;
+
 class Lookup implements ILookup;
 ```
 
@@ -279,5 +307,7 @@ Common implementation of _ISet_ interface.
 #### Syntax
 
 ```php
+namespace System\Collections\Generic;
+
 class Set implements ISet;
 ```
