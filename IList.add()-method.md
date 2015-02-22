@@ -5,7 +5,7 @@ Adds a new item (s. [Add()](https://msdn.microsoft.com/en-us/library/system.coll
 ## Syntax
 
 ```php
-public void add(mixed $item);
+public int add(mixed $item);
 ```
 
 ## Parameters
@@ -13,6 +13,10 @@ public void add(mixed $item);
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $item  | mixed  | The item to add.  |
+
+## Result
+
+The zero based index of the inserted item.
 
 ## Examples
 
