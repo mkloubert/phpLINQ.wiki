@@ -8,9 +8,11 @@ Include class files manually or via [autoloader](http://php.net/manual/en/langua
 require_once './System/Collections/Generic/IEnumerable.php';
 require_once './System/Collections/Generic/EnumerableException.php';
 require_once './System/Collections/Generic/IGrouping.php';
+require_once './System/Collections/IList.php';
 require_once './System/Collections/IDictionary.php';
 require_once './System/Linq/ILookup.php';
 require_once './System/Collections/Generic/EnumerableBase.php';
+require_once './System/Collections/Collection.php';
 require_once './System/Collections/DictionaryEntry.php';
 require_once './System/Collections/Dictionary.php';
 require_once './System/Linq/Enumerable.php';
@@ -30,6 +32,16 @@ foreach ($seq as $item) {
 ```
 
 ## Classes and interfaces
+
+### Collection
+
+Common implementation of _IList_ interface.
+
+#### Syntax
+
+```php
+class Collection implements IList;
+```
 
 ### Dictionary
 
@@ -181,6 +193,35 @@ interface IGrouping extends \Countable, \IteratorAggregate;
 | [[getIterator()|IGrouping.getIterator()-method]]  | Gets the sequence with the elements of that group. This is useful to use LINQ with the elements of that group (s. _IEnumerable_).  |
 | [[key()|IGrouping.key()-method]]  | Gets the key value of that group.  |
 
+### IList
+
+Implementation of [.NET IList](https://msdn.microsoft.com/en-us/library/system.collections.ilist%28v=vs.110%29.aspx) interface.
+
+#### Syntax
+
+```php
+interface IList extends \ArrayAccess,
+                        \System\Collections\Generic\IEnumerable;
+```
+
+#### Methods
+
+| Name  | Description  |
+| ------------- | ------------- |
+| [[add()|IList.add()-method]]  | Adds a new item.  |
+| [[addItems()|IList.addItems()-method]]  | Adds a list of items.  |
+| [[addRange()|IList.addRange()-method]]  | Adds a range of items.  |
+| [[clear()|IList.clear()-method]]  | Removes all items.  |
+| [[containsItem()|IList.containsItem()-method]]  | Checks if the list contains an item.  |
+| [[indexOf()|IList.indexOf()-method]]  | Returns the index of the first occurence of a value / item.  |
+| [[insert()|IList.insert()-method]]  | Inserts an item into that list.  |
+| [[isFixedSize()|IList.isFixedSize()-method]]  | Gets a value indicating whether the list object has a fixed size.  |
+| [[isReadOnly()|IList.isReadOnly()-method]]  | Gets a value indicating whether the list object is read-only.  |
+| [[isSynchronized()|IList.isSynchronized()-method]]  | Gets a value indicating whether the list object is thread-safe.  |
+| [[remove()|IList.remove()-method]]  | Removes an item.  |
+| [[removeAt()|IList.removeAt()-method]]  |Removes an item at a specific position.  |
+
+
 ### ILookup
 
 Implementation of [.NET ILookup](https://msdn.microsoft.com/en-us/library/bb534291%28v=vs.110%29.aspx) interface.
@@ -205,5 +246,5 @@ Common implementation of _ILookup_ interface.
 #### Syntax
 
 ```php
-class Lookup extends EnumerableBase implements ILookup;
+class Lookup implements ILookup;
 ```
