@@ -171,6 +171,7 @@ interface IEnumerable extends \Countable, \Iterator;
 | [[toArray()|IEnumerable.toArray()-method]]  | Converts that sequence to a new PHP array.  |
 | [[toDictionary()|IEnumerable.toDictionary()-method]]  | Converts that sequence to a hashtable / dictionary.  |
 | [[toLookup()|IEnumerable.toLookup()-method]]  | Converts that sequence to a lookup object.  |
+| [[toSet()|IEnumerable.toSet()-method]]  | Returns a new set of that sequence.  |
 | [[union()|IEnumerable.union()-method]]  | Produces the set union of that sequence and another.  |
 | [[where()|IEnumerable.where()-method]]  | Filters the elements of that sequence.  |
 | [[zip()|IEnumerable.zip()-method]]  | Applies a specified function to the corresponding elements of that sequence and another, producing a sequence of the results.  |
