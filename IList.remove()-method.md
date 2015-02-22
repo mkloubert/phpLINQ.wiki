@@ -1,4 +1,4 @@
-# IDictionary->remove($item) method
+# IList->remove($item) method
 
 Removes an item (s. [Remove()](https://msdn.microsoft.com/en-us/library/system.collections.ilist.remove%28v=vs.110%29.aspx)).
 
