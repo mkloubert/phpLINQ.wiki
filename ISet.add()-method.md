@@ -26,7 +26,7 @@ use \System\Collections\Generic;
 $set = new Set();
 
 // (true)
-$res1 = $list->set('TM');
-// (false), because item is already in list
-$res2 = $list->set('TM');
+$res1 = $set->set('TM');
+// (false), because item is already in collection
+$res2 = $set->set('TM');
 ```
