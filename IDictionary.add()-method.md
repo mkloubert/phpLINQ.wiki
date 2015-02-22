@@ -5,7 +5,7 @@ Adds a new entry (s. [Add()](https://msdn.microsoft.com/en-us/library/system.col
 ## Syntax
 
 ```php
-public void add($key, $value);
+public void add(mixed $key, mixed $value);
 ```
 
 ## Parameters
