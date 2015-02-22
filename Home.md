@@ -239,6 +239,26 @@ interface ILookup extends \Countable, \ArrayAccess, IEnumerable;
 | [[count()|ILookup.count()-method]]  | Gets the number of groups the lookup contains.  |
 | [[containsKey()|ILookup.containsKey()-method]]  | Checks if a key exists.  |
 
+### ISet
+
+Describes a set collection.
+
+#### Syntax
+
+```php
+interface ISet extends IEnumerable;
+```
+
+#### Methods
+
+| Name  | Description  |
+| ------------- | ------------- |
+| [[add()|ISet.add()-method]]  | Adds an item.  |
+| [[clear()|ISet.clear()-method]]  | Removes all items.  |
+| [[containsItem()|ISet.containsItem()-method]]  | Checks if the set contains an item.  |
+| [[isReadOnly()|ISet.isReadOnly()-method]]  | Gets a value indicating whether the set object is read-only.  |
+| [[remove()|ISet.remove()-method]]  | Removes an item.  |
+
 ### Lookup
 
 Common implementation of _ILookup_ interface.
@@ -247,4 +267,14 @@ Common implementation of _ILookup_ interface.
 
 ```php
 class Lookup implements ILookup;
+```
+
+### Set
+
+Common implementation of _ISet_ interface.
+
+#### Syntax
+
+```php
+class Set implements ISet;
 ```
