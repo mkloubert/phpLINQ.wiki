@@ -25,8 +25,10 @@ use \System\Collections;
 
 $list = new Collection();
 
-$list->add('TM');
-$list->add('MK');
+// 0
+$i1 = $list->add('TM');
+// 1
+$i2 = $list->add('MK');
 
 $a1 = $list[0];    // TM
 $a2 = $list[1];    // MK
