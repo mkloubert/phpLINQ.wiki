@@ -1,4 +1,4 @@
-# IList::addItems($...) method
+# IList->addItems($...) method
 
 Adds a list of items.
 
