@@ -24,7 +24,7 @@ The ordered sequence.
 ### Simple example
 
 ```php
-$seq = Enumerable::values(2, 3, 1);
+$seq = Enumerable::fromValues(2, 3, 1);
 
 // [1, 2, 3]
 $a = $seq->orderBy(function($x) { return $x; })
@@ -34,7 +34,7 @@ $a = $seq->orderBy(function($x) { return $x; })
 ### Custom algorithm
 
 ```php
-$seq = Enumerable::values('2', '3', '1');
+$seq = Enumerable::fromValues('2', '3', '1');
 
 // ['3', '2', '1']
 $a = $seq->orderBy(function($x) { return $x; },
