@@ -8,10 +8,10 @@ Include class files manually or via [autoloader](http://php.net/manual/en/langua
 require_once './System/Collections/Generic/IEnumerable.php';
 require_once './System/Collections/Generic/EnumerableException.php';
 require_once './System/Collections/Generic/ISet.php';
-require_once './System/Collections/Generic/IGrouping.php';
+require_once './System/Linq/IGrouping.php';
+require_once './System/Linq/ILookup.php';
 require_once './System/Collections/IList.php';
 require_once './System/Collections/IDictionary.php';
-require_once './System/Linq/ILookup.php';
 require_once './System/Collections/Generic/EnumerableBase.php';
 require_once './System/Collections/Generic/Set.php';
 require_once './System/Collections/Collection.php';
