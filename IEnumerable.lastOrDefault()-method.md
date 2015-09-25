@@ -13,7 +13,7 @@ public function lastOrDefault([mixed $predicateOrDefaultValue
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicateOrDefaultValue  | [[callable|Callable]]\|mixed  | [OPTIONAL] If only one argument is passed and that value is NOT callable, it is used as default value; otherwise it is used as condition to find the value. DEFAULT value is `NULL`  |
+| $predicateOrDefaultValue  | [[predicate|Predicate]]\|mixed  | [OPTIONAL] If only one argument is passed and that value is NOT callable, it is used as default value; otherwise it is used as condition to find the value. DEFAULT value is `NULL`  |
 | $defValue  | mixed  | [OPTIONAL] The value to return if no matching element was found. DEFAULT value is `NULL`  |
 
 ### $predicateOrDefaultValue
