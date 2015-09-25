@@ -5,20 +5,158 @@ Filters all elements of the sequence with a specific type (s. [OfType()](https:/
 ## Syntax
 
 ```php
-public IEnumerable ofType(string $type);
+public function ofType(string|\ReflectionClass $type) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $type  | string  | The name of the type / class.  |
+| $type  | string|[ReflectionClass](http://php.net/manual/en/class.reflectionclass.php)  | The type / class.  |
+
+### $type
+
+The type / class.
+
+If an item is an object, the following values are valid:
+
+* The full name
+* The underlying [ReflectionClass](http://php.net/manual/en/class.reflectionclass.php) object
+* `callable` (for [PHP callables](http://php.net/manual/en/language.types.callable.php) like [closures](http://php.net/manual/en/class.closure.php) or objects with magic [__invoke() method](http://php.net/manual/en/language.oop5.magic.php#object.invoke))
+* `object`
+
+If an item is a `NULL` reference, the following values are valid:
+
+* `null`
+* empty string
+
+For all other items:
+
+* strings that are returned by [gettype() function](http://php.net/manual/en/function.gettype.php)
+* `bool` (s. [is_bool() function](http://php.net/manual/en/function.is-bool.php))
+* `callable` (s. [is_callable() function](http://php.net/manual/en/function.is-callable.php))
+* `int` (s. [is_int() function](http://php.net/manual/en/function.is-int.php))
+* `null`
+* `scalar` (s. [is_scalar() function](http://php.net/manual/en/function.is-scalar.php))
 
 ## Result
 
-The filtered sequence.
+The new filtered [[sequence|System.Collections.IEnumerable interface]].
 
 ## Examples
+
+### Booleans
+
+```php
+use \System\Linq;
+
+$seq = Enumerable::fromValues(1, null, false, '2', true, 0, 3);
+
+foreach ($seq->ofType('bool') as $item) {
+    // [0] (false)
+    // [1] (true)
+}
+```
+
+### Callables
+
+```php
+use \System\Linq;
+
+class CallableClass {
+    public function __invoke() {
+    }
+}
+
+$seq = Enumerable::fromValues(1, null, new CallableClass(), '\trim', '', false, '2', function() { }, true, 0.0, 3);
+
+foreach ($seq->ofType('callable') as $item) {
+    // [0] \CallableClass
+    // [1] '\trim'
+    // [2] \Closure
+}
+```
+
+### Integers
+
+```php
+use \System\Linq;
+
+$seq = Enumerable::fromValues(1, null, false, '2', true, 0.0, 3);
+
+foreach ($seq->ofType('int') as $item) {
+    // [0] 1
+    // [1] 3
+}
+```
+
+### (null) references
+
+```php
+use \System\Linq;
+
+$seq = Enumerable::fromValues(1, null, 'null', false, '2', true, 0.0, 3);
+
+// 1
+$cnt = count($seq->ofType('null'));
+```
+
+### Objects (general)
+
+```php
+use \System\Linq;
+
+$seq = Enumerable::fromValues(1, null, new stdClass(), '2', 3.0, false, true, new DateTime());
+
+foreach ($seq->ofType('object') as $item) {
+    // [0] \stdClass
+    // [1] \DateTime
+}
+```
+
+### Objects (specific)
+
+```php
+use \System\Linq;
+
+$seq = Enumerable::fromValues(1, null, new stdClass(), '2', 3.0, false, true, new DateTime());
+
+foreach ($seq->ofType(DateTime::class) as $item) {
+    // [0] \DateTime
+}
+```
+
+### Objects (specific by reflector)
+
+```php
+use \System\Linq;
+
+$seq = Enumerable::fromValues(1, null, new stdClass(), '2', 3.0, false, true, new DateTime());
+
+$rc = new ReflectionClass(stdClass::class);
+
+foreach ($seq->ofType($rc) as $item) {
+    // [0] \stdClass
+}
+```
+
+### Scalars
+
+```php
+use \System\Linq;
+
+$seq = Enumerable::fromValues(1, null, new stdClass(), '2', 3.0, false, true, new DateTime());
+
+foreach ($seq->ofType('scalar') as $item) {
+    // [0] 1
+    // [1] '2'
+    // [2] 3.0
+    // [3] (false)
+    // [4] (true)
+}
+```
+
+### Strings
 
 ```php
 use \System\Linq;
