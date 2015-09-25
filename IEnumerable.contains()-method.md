@@ -1,4 +1,4 @@
-# IEnumerable->contains($value [, $equalityComparer]) method
+# IEnumerable->contains($item [, $equalityComparer]) method
 
 Determines whether the sequence contains a specified element (s. [Contains(TSource)](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.contains%28v=vs.100%29.aspx)).
 
