@@ -1,35 +1,48 @@
-# IEnumerable->concat($other) method
+# IEnumerable->concat($...) method
 
 Concatenates that sequence with another (s. [Concat(TSource)](https://msdn.microsoft.com/en-us/library/bb302894%28v=vs.100%29.aspx)).
 
 ## Syntax
 
 ```php
-public IEnumerable concat(mixed $other);
+public function concat([sequence $seq1
+                       [, sequence $... ]]) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $other  | Traversable\|array  | The other sequence.  |
+| $...  | [[sequence|Sequence]]  | [OPTIONAL] The list of sequences.  |
 
 ## Result
 
-The concatenated sequence.
+The new [[sequence|System.Collections.IEnumerable interface]].
 
 ## Examples
+
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
-$seq1 = Enumerable::fromArray(array(5979, 'TM', null));
-$seq2 = Enumerable::fromArray("MK", 23979);
+$createGenerator = function() {
+    yield 4.0;
+};
 
-foreach ($seq1->concat($seq2) as $item) {
+$seq1 = Enumerable::create([5979, 'TM', false]);
+$seq2 = ["MK"];
+$seq3 = new ArrayIterator([23979]);
+$seq4 = $createGenerator();
+$seq5 = null;
+$seq6 = 'YS';
+
+foreach ($seq1->concat($seq2, $seq3, $seq4, $seq5, $seq6) as $item) {
     // [0] 5979
     // [1] 'TM'
-    // [2] (null)
+    // [2] (false)
     // [3] "MK"
     // [4] 23979
+    // [5] 4.0
+    // [6] 'Y'
+    // [7] 'S'
 }
 ```
