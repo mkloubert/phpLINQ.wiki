@@ -1,4 +1,4 @@
-# IEnumerable->sequenceEqual($second [, $comparer]) method
+# IEnumerable->sequenceEqual($second [, $equalityComparer]) method
 
 Checks if the items of that sequence are all equal with the items of another one (s. [SequenceEqual()](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.enumerable.sequenceequal%28v=vs.100%29.aspx)).
 
