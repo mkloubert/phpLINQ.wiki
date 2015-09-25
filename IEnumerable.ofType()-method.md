@@ -68,7 +68,17 @@ class CallableClass {
     }
 }
 
-$seq = Enumerable::fromValues(1, null, new CallableClass(), '\trim', '', false, '2', function() { }, true, 0.0, 3);
+$seq = Enumerable::fromValues(1,
+                              null,
+                              new CallableClass(),
+                              '\trim',
+                              '',
+                              false,
+                              '2',
+                              function() { },
+                              true,
+                              0.0,
+                              3);
 
 foreach ($seq->ofType('callable') as $item) {
     // [0] \CallableClass
@@ -106,7 +116,14 @@ $cnt = count($seq->ofType('null'));
 ```php
 use \System\Linq;
 
-$seq = Enumerable::fromValues(1, null, new stdClass(), '2', 3.0, false, true, new DateTime());
+$seq = Enumerable::fromValues(1,
+                              null,
+                              new stdClass(),
+                              '2',
+                              3.0,
+                              false,
+                              true,
+                              new DateTime());
 
 foreach ($seq->ofType('object') as $item) {
     // [0] \stdClass
@@ -118,8 +135,14 @@ foreach ($seq->ofType('object') as $item) {
 
 ```php
 use \System\Linq;
-
-$seq = Enumerable::fromValues(1, null, new stdClass(), '2', 3.0, false, true, new DateTime());
+$seq = Enumerable::fromValues(1,
+                              null,
+                              new stdClass(),
+                              '2',
+                              3.0,
+                              false,
+                              true,
+                              new DateTime());
 
 foreach ($seq->ofType(DateTime::class) as $item) {
     // [0] \DateTime
@@ -131,7 +154,14 @@ foreach ($seq->ofType(DateTime::class) as $item) {
 ```php
 use \System\Linq;
 
-$seq = Enumerable::fromValues(1, null, new stdClass(), '2', 3.0, false, true, new DateTime());
+$seq = Enumerable::fromValues(1,
+                              null,
+                              new stdClass(),
+                              '2',
+                              3.0,
+                              false,
+                              true,
+                              new DateTime());
 
 $rc = new ReflectionClass(stdClass::class);
 
@@ -145,7 +175,14 @@ foreach ($seq->ofType($rc) as $item) {
 ```php
 use \System\Linq;
 
-$seq = Enumerable::fromValues(1, null, new stdClass(), '2', 3.0, false, true, new DateTime());
+$seq = Enumerable::fromValues(1,
+                              null,
+                              new stdClass(),
+                              '2',
+                              3.0,
+                              false,
+                              true,
+                              new DateTime());
 
 foreach ($seq->ofType('scalar') as $item) {
     // [0] 1
