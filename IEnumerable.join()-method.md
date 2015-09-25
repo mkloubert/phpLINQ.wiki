@@ -119,17 +119,17 @@ class Pet {
     public $Owner;
 }
 
-$persons = array(new Person("Tanja"),
-                 new Person("Marcel"),
-                 new Person("Yvonne"),
-                 new Person("Josefine"));
+$persons = [new Person("Tanja"),
+            new Person("Marcel"),
+            new Person("Yvonne"),
+            new Person("Josefine")];
 
-$pets = array(new Pet("Gina"     , $persons[1]),
-              new Pet("Schnuffi" , $persons[1]),
-              new Pet("Schnuffel", $persons[2]),
-              new Pet("WauWau"   , $persons[0]),
-              new Pet("Lulu"     , $persons[3]),
-              new Pet("Asta"     , $persons[1]));
+$pets = [new Pet("Gina"     , $persons[1]),
+         new Pet("Schnuffi" , $persons[1]),
+         new Pet("Schnuffel", $persons[2]),
+         new Pet("WauWau"   , $persons[0]),
+         new Pet("Lulu"     , $persons[3]),
+         new Pet("Asta"     , $persons[1])];
 
 $personSeq = Enumerable::create($persons);
 
@@ -171,17 +171,17 @@ class Pet {
     public $Owner;
 }
 
-$persons = array(new Person("Tanja"),
-                 new Person("Marcel"),
-                 new Person("Yvonne"),
-                 new Person("Josefine"));
+$persons = [new Person("Tanja"),
+            new Person("Marcel"),
+            new Person("Yvonne"),
+            new Person("Josefine")];
 
-$pets = array(new Pet("Gina"     , $persons[1]),
-              new Pet("Schnuffi" , $persons[1]),
-              new Pet("Schnuffel", $persons[2]),
-              new Pet("WauWau"   , $persons[0]),
-              new Pet("Lulu"     , $persons[3]),
-              new Pet("Asta"     , $persons[1]));
+$pets = [new Pet("Gina"     , $persons[1]),
+         new Pet("Schnuffi" , $persons[1]),
+         new Pet("Schnuffel", $persons[2]),
+         new Pet("WauWau"   , $persons[0]),
+         new Pet("Lulu"     , $persons[3]),
+         new Pet("Asta"     , $persons[1])];
 
 $personSeq = Enumerable::create($persons);
 $petSeq    = Enumerable::create($pets);
