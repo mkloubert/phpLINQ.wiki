@@ -5,7 +5,7 @@ Calculates the sum of all elements of that sequence (s. [Sum()](https://msdn.mic
 ## Syntax
 
 ```php
-public mixed sum([mixed $defValue]);
+public function sum([ mixed $defValue = null ]) : mixed;
 ```
 
 ## Parameters
@@ -14,17 +14,40 @@ public mixed sum([mixed $defValue]);
 | ------------- | ------------- | ------------- |
 | $defValue  | mixed  | [OPTIONAL] The value to return if sequence is empty. DEFAULT value is `NULL`  |
 
+### $defValue
+
+The value to return if sequence is empty.
+
 ## Result
 
 The sum or the default value.
 
 ## Examples
 
-```php
-use \System\Linq;
+### Default
 
-$seq = Enumerable::fromValues(1, 20, 300);
+```php
+use \System\Linq\Enumerable;
+
+$seq1 = Enumerable::fromValues(1, 20, 300);
+$seq2 = Enumerable::fromValues();
 
 // 321
-$s = $seq->sum();
+$s1 = $seq1->sum();
+// (null)
+$s2 = $seq2->sum();
+```
+
+### Custom default value
+
+```php
+use \System\Linq\Enumerable;
+
+$seq1 = Enumerable::fromValues(1, 20, 300);
+$seq2 = Enumerable::fromValues();
+
+// 321
+$s1 = $seq1->sum(false);
+// (false)
+$s2 = $seq2->sum(false);
 ```
