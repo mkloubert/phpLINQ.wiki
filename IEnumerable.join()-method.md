@@ -132,9 +132,8 @@ $pets = array(new Pet("Gina"     , $persons[1]),
               new Pet("Asta"     , $persons[1]));
 
 $personSeq = Enumerable::create($persons);
-$petSeq    = Enumerable::create($pets);
 
-$joined = $personSeq->join($petSeq,
+$joined = $personSeq->join($pets,
                            '$person => $person->Name',
                            '$pet => $pet->Owner->Name',
                            '($person, $pet) => sprintf("Owner: %s; Pet: %s", $person->Name, $pet->Name)');
