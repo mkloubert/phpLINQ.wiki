@@ -6,7 +6,7 @@ Checks if the items of that sequence are all equal with the items of another one
 
 ```php
 public function sequenceEqual(sequence $second
-                              [, callable $equalityComparer = null ]) : bool;
+                              [, equality_comparer $equalityComparer = null ]) : bool;
 ```
 
 ## Parameters
@@ -14,7 +14,7 @@ public function sequenceEqual(sequence $second
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $second  | [[sequence|Sequence]]  | The other sequence.  |
-| $equalityComparer  | [[callable|Callable]]  | [OPTIONAL] The equality comparer to use.  |
+| $equalityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The equality comparer to use.  |
 
 ### $second
 
