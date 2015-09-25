@@ -12,7 +12,7 @@ public function any([ callable $predicate = null ]) : bool;
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicate  | [[callable|Callable]]  | The condition to use.  |
+| $predicate  | [[callable|Callable]]  | [OPTIONAL] The condition to use.  |
 
 ### $predicate
 
