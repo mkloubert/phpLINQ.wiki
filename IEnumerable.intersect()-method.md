@@ -5,7 +5,7 @@ Produces the set intersection of that sequence and another (s. [Intersect()](htt
 ## Syntax
 
 ```php
-public function intersect(Traversable $second
+public function intersect(sequence $second
                           [, callable $equalityComparer = null ]) : IEnumerable;
 ```
 
