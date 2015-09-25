@@ -85,10 +85,10 @@ catch (ElementNotFoundException $ex) {
 }
 
 // 10
-$val2 = $seq2->singleOrDefault($predicate);
+$val2 = $seq2->single($predicate);
 
 try {
-    $val3 = $seq3->singleOrDefault($predicate);
+    $val3 = $seq3->single($predicate);
 }
 catch (EnumerableException $ex) {
     // the code should be go here
@@ -126,10 +126,10 @@ catch (ElementNotFoundException $ex) {
 }
 
 // 10
-$val2 = $seq2->singleOrDefault($predicate);
+$val2 = $seq2->single($predicate);
 
 try {
-    $val3 = $seq3->singleOrDefault($predicate);
+    $val3 = $seq3->single($predicate);
 }
 catch (EnumerableException $ex) {
     // the code should be go here
