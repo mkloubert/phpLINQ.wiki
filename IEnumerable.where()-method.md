@@ -18,14 +18,6 @@ public function where(callable $predicate) : IEnumerable;
 
 The condition to use.
 
-#### $item
-
-The current item.
-
-#### $ctx
-
-The current [[item context|System.Collections.IIndexedItemContext interface]].
-
 ## Result
 
 The new filtered [[sequence|System.Collections.IEnumerable interface]].
