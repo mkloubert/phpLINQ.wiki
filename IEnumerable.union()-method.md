@@ -5,7 +5,8 @@ Produces the set union of that sequence and another (s. [Union()](https://msdn.m
 ## Syntax
 
 ```php
-public function union(sequence $second [, callable $equalityComparer]) : IEnumerable;
+public function union(sequence $second
+                      [, callable $equalityComparer]) : IEnumerable;
 ```
 
 ## Parameters
