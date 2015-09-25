@@ -12,7 +12,7 @@ public function cast(string $type) : IEnumerable;
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $type  | string  | The name of the target type.  |
+| $type  | [string](http://php.net/manual/en/language.types.string.php)  | The name of the target type.  |
 
 ### $type
 
