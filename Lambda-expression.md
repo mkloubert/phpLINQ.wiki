@@ -28,6 +28,22 @@ If you need for lines for the function body, you can simply use brackets (`{}`):
 }
 ```
 
+## Lambdas without arguments
+
+A function that has no arguments
+
+```php
+function () {
+    return mt_rand();
+}
+```
+
+can be translated to
+
+```
+() => mt_rand()
+```
+
 ## Best practise
 
 Only use `'` (single quotes) to define a lambda expression:
