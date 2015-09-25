@@ -34,6 +34,8 @@ The current [[item context|System.Collections.IIndexedItemContext interface]].
 
 `TRUE` if condition is satisfied; otherwise `FALSE`.
 
+Hint: Empty sequences will always return `TRUE`!
+
 ## Examples
 
 ### Lambda expressions
