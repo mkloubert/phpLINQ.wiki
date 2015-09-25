@@ -60,7 +60,7 @@ $a3 = $seq3->any();
 ```php
 use \System\Linq\Enumerable;
 
-$seq1 = Enumerable::fromValues(null, 5979, 'TM', "MK", 23979);
+$seq1 = Enumerable::fromValues(null, 5979, null);
 $seq2 = Enumerable::fromValues();
 $seq3 = Enumerable::fromValues(1, 2, 3);
 
