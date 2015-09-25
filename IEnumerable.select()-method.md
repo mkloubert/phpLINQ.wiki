@@ -5,28 +5,67 @@ Projects each element of that sequence to a new value (s. [Select()](https://msd
 ## Syntax
 
 ```php
-public IEnumerable select(callable $selector);
+public function select(callable $selector) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $selector  | callable  | The function that transforms the current element.  |
+| $selector  | [[callable|Callable]]  | The selector that transforms the current element.  |
+
+
+### $selector
+
+A callable that transforms the current element to a new one.
+
+```php
+function (mixed $item,
+          IIndexedItemContext $ctx) : mixed;
+```
+
+#### $item
+
+The current item.
+
+#### $ctx
+
+The [[item context|System.Collections.IIndexedItemContext interface]] for `$item`.
 
 ## Result
 
-The new sequence.
+The new [[sequence|System.Collections.IEnumerable interface]].
 
 ## Examples
 
-```php
-use \System\Linq;
+### Lambda expression
 
-$seq1 = Enumerable::fromValues(239, 5979, 1);
+```php
+use \System\Linq\Enumerable;
+
+$seq = Enumerable::fromValues(239, 59.79, null);
 
 // convert items to strings
-$seq2 = $seq1->select(function($item) {
-                          return strval($item);
-                      });
+foreach ($seq->select('$x => (string)$x') as $item) {
+    // [0] '239'
+    // [1] '59.79'
+    // [2] ''
+}
+```
+
+### Closure
+
+```php
+use \System\Linq\Enumerable;
+
+$seq = Enumerable::fromValues(239, 59.79, null);
+
+// convert items to strings
+foreach ($seq->select(function($x) {
+                          return (string)$x;
+                      }) as $item) {
+    // [0] '239'
+    // [1] '59.79'
+    // [2] ''
+}
 ```
