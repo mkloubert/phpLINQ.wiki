@@ -5,23 +5,27 @@ Takes a number of elements (s. [Take()](https://msdn.microsoft.com/en-us/library
 ## Syntax
 
 ```php
-public IEnumerable take(int $count);
+public function take(int $count) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $count  | int  | The number of elements to take.  |
+| $count  | [int](http://php.net/manual/en/language.types.integer.php)  | The number of elements to take.  |
+
+### $count 
+
+The number of elements to take.
 
 ## Result
 
-The new sequence.
+The new [[sequence|System.Collections.IEnumerable interface]].
 
 ## Examples
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(239, 5979, 1);
 
