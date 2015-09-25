@@ -5,7 +5,8 @@ Applies a specified function to the corresponding elements of that sequence and 
 ## Syntax
 
 ```php
-public function zip(sequence $second, callable $selector) : IEnumerable;
+public function zip(sequence $second,
+                    callable $selector) : IEnumerable;
 ```
 
 ## Parameters
