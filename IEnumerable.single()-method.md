@@ -45,7 +45,6 @@ try {
 }
 catch (ElementNotFoundException $ex) {
     // code goes here
-    $thrownEx = $ex;
 }
 
 try {
@@ -81,7 +80,6 @@ try {
 }
 catch (ElementNotFoundException $ex) {
     // code goes here
-    $thrownEx = $ex;
 }
 
 // 10
@@ -122,7 +120,6 @@ try {
 }
 catch (ElementNotFoundException $ex) {
     // code goes here
-    $thrownEx = $ex;
 }
 
 // 10
