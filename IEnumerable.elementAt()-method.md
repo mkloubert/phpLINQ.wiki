@@ -45,7 +45,6 @@ use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues();
 
-// 'TM'
 try {
     $res = $seq->elementAt(1);
 }
@@ -68,7 +67,6 @@ use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(1, 2, 3);
 
-// 'TM'
 try {
     $res = $seq->elementAt(3);
 }
