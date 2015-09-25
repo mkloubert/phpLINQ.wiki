@@ -5,31 +5,100 @@ Correlates the elements of that sequence and another based on matching keys and 
 ## Syntax
 
 ```php
-public IEnumerable groupJoin(Traversable $inner,
-                             callable $outerKeySelector,
-                             callable $innerKeySelector,
-                             callable $resultSelector
-                             [, callable $keyComparer]);
+public function groupJoin(sequence $inner,
+                          callable $outerKeySelector,
+                          callable $innerKeySelector,
+                          callable $resultSelector
+                          [, callable $keyComparer = null ]) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $inner  | Traversable\|array  | The other sequence.  |
-| $outerKeySelector  | callable  | The key selector for the items of that sequence.  |
-| $innerKeySelector  | callable  | The key selector for the items of the other sequence.  |
-| $resultSelector  | callable  | The function that provides the result value for two matching elements.  |
-| $keyComparer  | callable  | [OPTIONAL] The custom key comparer.  |
+| $inner  | [[sequence|Sequence]]  | The other sequence.  |
+| $outerKeySelector  | [[callable|Callable]]  | The key selector for the items of that sequence.  |
+| $innerKeySelector  | [[callable|Callable]]  | The key selector for the items of the other sequence.  |
+| $resultSelector  | [[callable|Callable]]  | The function that provides the result value for two matching elements.  |
+| $keyComparer  | [[callable|Callable]]  | [OPTIONAL] The custom key comparer.  |
+
+### $inner
+
+The other sequence.
+
+### $outerKeySelector
+
+The key selector for an item of that sequence that should be compared with the key of an item from the other sequence:
+
+```php
+function (mixed $item, IIndexedItemContext $ctx) : mixed;
+```
+
+#### $item
+
+The current outer item.
+
+#### $ctx
+
+The [[item context|System.Collections.IIndexedItemContext interface]] for `$item`.
+
+### $innerKeySelector
+
+The key selector for an item of the other that should be compared with the key of an item from that sequence:
+
+```php
+function (mixed $item, IIndexedItemContext $ctx) : mixed;
+```
+
+#### $item
+
+The current inner item.
+
+#### $ctx
+
+The [[item context|System.Collections.IIndexedItemContext interface]] for `$item`.
+
+### $resultSelector
+
+The selector that returns the result of corresponing items from the sequences.
+
+```php
+function (mixed $outerItem, IEnumerable $innerItems) : mixed;
+```
+
+#### $outerItem
+
+An item from that sequence.
+
+#### $innerItems
+
+The corresponding items of `$outerItem` from the other sequence.
+
+### $keyComparer
+
+The equality comparer that checks if two item keys are equal or not.
+
+```php
+function (mixed $outerKey, mixed $innerKey) : bool;
+```
+
+#### $outerKey
+
+The key of an item from that sequence.
+
+#### $innerKey
+
+The key of an item from the other sequence.
 
 ## Result
 
-The new sequence.
+The new [[sequence|System.Collections.IEnumerable interface]].
 
 ## Examples
 
 ```php
-use \System\Linq;
+use \System\Collections\IEnumerable;
+use \System\Linq\Enumerable;
 
 class Person {
     public function __construct($name) {
@@ -62,18 +131,14 @@ $pets = array(new Pet("Gina"     , $persons[1]),
               new Pet("Sparky"   , $persons[0]),
               new Pet("Asta"     , $persons[1]));
 
-$personSeq = Enumerable::fromArray($persons);
-$petSeq    = Enumerable::fromArray($pets);
+$personSeq = Enumerable::create($persons);
 
-$joined = $personSeq->groupJoin($petSeq,
-                                function($orgKey, $person) { return $person->Name; },
-                                function($orgKey, $pet) { return $pet->Owner->Name; },
-                                function($person, $pets) {
-                                    $petList = $pets->stringJoin(
-                                        '", "',
-                                        function($pet) {
-                                            return $pet->Name;
-                                        });
+$joined = $personSeq->groupJoin($pets,
+                                '$person => $person->Name',
+                                '$pet => $pet->Owner->Name',
+                                function(Person $person, IEnumerable $pets) {
+                                    $petList = $pets->select('$x => $x->Name')
+                                                    ->joinToString('", "');
 
                                     return sprintf('Owner: %s; Pets: "%s"',
                                                    $person->Name,
