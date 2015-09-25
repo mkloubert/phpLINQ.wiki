@@ -20,6 +20,14 @@ The callable has the following structure:
 function (mixed $item, IIndexedItemContext $ctx) : bool;
 ```
 
+#### $item
+
+The current item.
+
+#### $ctx
+
+The [[item context|System.Collections.IIndexedItemContext interface]] for `$item`.
+
 ## Result
 
 The new [[sequence|System.Collections.IEnumerable interface]].
