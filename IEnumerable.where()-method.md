@@ -12,15 +12,11 @@ public function where(callable $predicate) : IEnumerable;
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicate  | [[callable|Callable]]  | The condition to use.  |
+| $predicate  | [[predicate|Predicate]]  | The condition to use.  |
 
 ### $predicate
 
-The callable has the following structure:
-
-```php
-function (mixed $item, IIndexedItemContext $ctx) : bool;
-```
+The condition to use.
 
 #### $item
 
