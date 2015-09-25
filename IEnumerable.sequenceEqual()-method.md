@@ -24,10 +24,6 @@ The other sequence.
 
 The comparer that checks if two elements are the same.
 
-```php
-function (mixed $item1, mixed $item2) : bool;
-```
-
 #### $item1
 
 An item from the current sequence.
