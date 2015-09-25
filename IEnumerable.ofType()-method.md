@@ -22,7 +22,7 @@ If an item is an object, the following values are valid:
 
 * The full name
 * The underlying [ReflectionClass](http://php.net/manual/en/class.reflectionclass.php) object
-* `callable` (for [PHP callables](http://php.net/manual/en/language.types.callable.php) like [closures](http://php.net/manual/en/class.closure.php), [functions](http://php.net/manual/en/language.functions.php) or objects with magic [__invoke() method](http://php.net/manual/en/language.oop5.magic.php#object.invoke))
+* `callable` (for [PHP callables](http://php.net/manual/en/language.types.callable.php) like [closures](http://php.net/manual/en/class.closure.php), [functions](http://php.net/manual/en/language.functions.php) or objects with magic [__invoke()](http://php.net/manual/en/language.oop5.magic.php#object.invoke)) method
 * `object`
 
 If an item is a `NULL` reference, the following values are valid:
@@ -32,12 +32,12 @@ If an item is a `NULL` reference, the following values are valid:
 
 For all other items:
 
-* strings that are returned by [gettype() function](http://php.net/manual/en/function.gettype.php)
-* `bool` (s. [is_bool() function](http://php.net/manual/en/function.is-bool.php))
-* `callable` (s. [is_callable() function](http://php.net/manual/en/function.is-callable.php))
-* `int` (s. [is_int() function](http://php.net/manual/en/function.is-int.php))
+* strings that are returned by [gettype()](http://php.net/manual/en/function.gettype.php)
+* `bool` (s. [is_bool()](http://php.net/manual/en/function.is-bool.php))
+* `callable` (s. [is_callable()](http://php.net/manual/en/function.is-callable.php))
+* `int` (s. [is_int()](http://php.net/manual/en/function.is-int.php))
 * `null`
-* `scalar` (s. [is_scalar() function](http://php.net/manual/en/function.is-scalar.php))
+* `scalar` (s. [is_scalar()](http://php.net/manual/en/function.is-scalar.php))
 
 ## Result
 
