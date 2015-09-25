@@ -24,7 +24,10 @@ The second sequence.
 The selector that produces the "zipped" items.
 
 ```php
-function (mixed $item1, mixed $item2, IIndexedItemContext $ctx1, IIndexedItemContext $ctx2) : mixed;
+function (mixed $item1,
+          mixed $item2,
+          IIndexedItemContext $ctx1,
+          IIndexedItemContext $ctx2) : mixed;
 ```
 
 #### $item1
