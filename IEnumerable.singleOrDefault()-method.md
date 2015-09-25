@@ -86,15 +86,15 @@ $seq1 = Enumerable::fromValues(11);
 $seq2 = Enumerable::fromValues(10, 11);
 $seq3 = Enumerable::fromValues(9, 10, 11);
 
-$comparer = '$x => $x < 11';
+$predicate = '$x => $x < 11';
 
 // (null)
-$val1 = $seq1->singleOrDefault($comparer);
+$val1 = $seq1->singleOrDefault($predicate);
 // 10
-$val2 = $seq2->singleOrDefault($comparer);
+$val2 = $seq2->singleOrDefault($predicate);
 
 try {
-    $val3 = $seq3->singleOrDefault($comparer);
+    $val3 = $seq3->singleOrDefault($predicate);
 }
 catch (EnumerableException $ex) {
     // the code should be go here
@@ -118,17 +118,17 @@ $seq1 = Enumerable::fromValues(11);
 $seq2 = Enumerable::fromValues(10, 11);
 $seq3 = Enumerable::fromValues(9, 10, 11);
 
-$comparer = function ($x) {
-                return $x < 11;
-            };
+$predicate = function ($x) {
+                 return $x < 11;
+             };
 
 // (null)
-$val1 = $seq1->singleOrDefault($comparer);
+$val1 = $seq1->singleOrDefault($predicate);
 // 10
-$val2 = $seq2->singleOrDefault($comparer);
+$val2 = $seq2->singleOrDefault($predicate);
 
 try {
-    $val3 = $seq3->singleOrDefault($comparer);
+    $val3 = $seq3->singleOrDefault($predicate);
 }
 catch (EnumerableException $ex) {
     // the code should be go here
