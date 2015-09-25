@@ -1,11 +1,12 @@
-# IEnumerable->contains($value [, $comparer]) method
+# IEnumerable->contains($value [, $equalityComparer]) method
 
 Determines whether the sequence contains a specified element (s. [Contains(TSource)](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.contains%28v=vs.100%29.aspx)).
 
 ## Syntax
 
 ```php
-public bool contains(mixed $item [, callable $comparer]);
+public function contains(mixed $item
+                         [, callable $equalityComparer = null ]) : bool;
 ```
 
 ## Parameters
@@ -13,7 +14,27 @@ public bool contains(mixed $item [, callable $comparer]);
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $item  | mixed  | The element to search for.  |
-| $comparer  | callable  | [OPTIONAL] The function that compares the current element with the value of `$item`. DEFAULT value is `NULL`.  |
+| $equalityComparer  | [[callable|Callable]]  | [OPTIONAL] The item comparer to use.  |
+
+### $item
+
+The element to search for.
+
+### $equalityComparer
+
+Compare two elements if they are the same.
+
+```php
+function (mixed $otherItem, mixed $item) : bool;
+```
+
+#### $otherItem
+
+An item from that sequence that should be compared with `$item`.
+
+#### $item
+
+The element to search for what should be compared with `$otherItem`.
 
 ## Result
 
@@ -21,10 +42,10 @@ public bool contains(mixed $item [, callable $comparer]);
 
 ## Examples
 
-### Simple example
+### Default
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(5979, 'TM', null);
 
@@ -36,16 +57,26 @@ $a2 = $seq->reset()
           ->contains(23979);
 ```
 
-### Comparer
+### Custom comparer (lambda expression)
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues('tm', 'MK');
 
 // (true)
-$a = $seq->contains("TM", function($currentElement, $elementToSearchFor) {
-                              return strtolower($currentElement) ==
-                                     strtolower($elementToSearchFor);
+$a = $seq->contains("TM", '($x, $y) => strcasecmp($x, $y)');
+```
+
+### Custom comparer (closure)
+
+```php
+use \System\Linq\Enumerable;
+
+$seq = Enumerable::fromValues('tm', 'MK');
+
+// (true)
+$a = $seq->contains("MK", function($x, $y) {
+                              return strcasecmp($x, $y); 
                           });
 ```
