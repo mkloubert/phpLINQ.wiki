@@ -15,7 +15,7 @@ public function singleOrDefault([mixed $predicateOrDefaultValue = null
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicateOrDefaultValue  | [[callable|Callable]]|mixed  | [OPTIONAL] If only one argument is passed and that value is NOT callable, it is used as default value; otherwise it is used as condition to find the value. DEFAULT value is `NULL`  |
+| $predicateOrDefaultValue  | [[callable|Callable]]\|mixed  | [OPTIONAL] If only one argument is passed and that value is NOT callable, it is used as default value; otherwise it is used as condition to find the value. DEFAULT value is `NULL`  |
 | $defValue  | mixed  | [OPTIONAL] The value to return if sequence is empty. DEFAULT value is `NULL`.  |
 
 ### $predicateOrDefaultValue
