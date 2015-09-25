@@ -5,14 +5,18 @@ Computes the average of that sequence (s. [Average()](https://msdn.microsoft.com
 ## Syntax
 
 ```php
-public mixed average([mixed $defValue]);
+public function average([ mixed $defValue = null ]) : mixed;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $defValue  | mixed  | [OPTIONAL] The value to return if sequence is empty. DEFAULT value is `NULL`  |
+| $defValue  | mixed  | [OPTIONAL] The value to return if sequence is empty.  |
+
+### $defValue
+
+The default value.
 
 ## Result
 
@@ -21,12 +25,12 @@ The average of the sequence or the default value.
 ## Examples
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq1 = Enumerable::fromValues(1, 2, 3, 4, 5, 6);
-$seq2 = Enumerable::createEmpty();
+$seq2 = Enumerable::fromValues();
 
-// 12
+// 3.5
 $a1 = $seq1->average();
 
 // 'TM', because sequence is empty
