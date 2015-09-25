@@ -24,7 +24,7 @@ The second sequence.
 The selector that produces the "zipped" items.
 
 ```php
-function (mixed $item1, mixed $item2) : mixed;
+function (mixed $item1, mixed $item2, IIndexedItemContext $ctx1, IIndexedItemContext $ctx2) : mixed;
 ```
 
 #### $item1
@@ -34,6 +34,14 @@ The current element from that sequence.
 #### $item2
 
 The corresponding element from the second sequence.
+
+#### $ctx1
+
+The [[item context|System.Collections.IIndexedItemContext interface]] for `$item1`.
+
+#### $ctx2
+
+The [[item context|System.Collections.IIndexedItemContext interface]] for `$item2`.
 
 ## Result
 
