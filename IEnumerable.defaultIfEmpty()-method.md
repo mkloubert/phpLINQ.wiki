@@ -5,7 +5,7 @@ Returns the elements of the sequence or a sequence with default values if the cu
 ## Syntax
 
 ```php
-public IEnumerable defaultIfEmpty([mixed $val1 [, mixed $... ]]);
+public function defaultIfEmpty([mixed $val1 [, mixed $... ]]) : IEnumerable;
 ```
 
 ## Parameters
@@ -16,15 +16,15 @@ public IEnumerable defaultIfEmpty([mixed $val1 [, mixed $... ]]);
 
 ## Result
 
-The new sequence.
+The new [[sequence|System.Collections.IEnumerable interface]].
 
 ## Examples
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq1 = Enumerable::fromValues(1, 2, 3);
-$seq2 = Enumerable::createEmpty();
+$seq2 = Enumerable::fromValues();
 
 // [1, 2, 3]
 $a1 = $seq1->defaultIfEmpty('TM', 'MK')
