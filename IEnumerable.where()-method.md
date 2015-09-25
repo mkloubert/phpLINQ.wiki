@@ -5,28 +5,61 @@ Filters the elements of that sequence (s. [Where()](https://msdn.microsoft.com/e
 ## Syntax
 
 ```php
-public IEnumerable where(callable $predicate);
+public function where(callable $predicate) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicate  | callable  | The condition to use.  |
+| $predicate  | [[callable|Callable]]  | The condition to use.  |
+
+### $predicate
+
+The callable has the following structure:
+
+```php
+function (mixed $item, IIndexedItemContext $ctx) : bool;
+```
+
+#### $item
+
+The current item.
+
+#### $ctx
+
+The current [[item context|System.Collections.IIndexedItemContext interface]].
 
 ## Result
 
-The new filtered sequence.
+The new filtered [[sequence|System.Collections.IEnumerable interface]].
 
 ## Examples
 
-```php
-use \System\Linq;
+### Lambda expression
 
-$seq = Enumerable::fromArray(array(1, 2, 3, 4, 5, 6, 8));
+```php
+use \System\Linq\Enumerable;
+
+$seq = Enumerable::create([1, 2, 3, 4, 5, 6, 8]);
+
+foreach ($seq->where('$i => ($i % 2) === 0') as $item) {
+    // [0] 2
+    // [1] 4
+    // [2] 6
+    // [3] 8
+}
+```
+
+### Closure
+
+```php
+use \System\Linq\Enumerable;
+
+$seq = Enumerable::create([1, 2, 3, 4, 5, 6, 8]);
 
 foreach ($seq->where(function($i) {
-                         return ($i % 2) == 0;
+                         return ($i % 2) === 0;
                      }) as $item) {
     
     // [0] 2
