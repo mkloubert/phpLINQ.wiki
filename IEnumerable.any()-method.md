@@ -1,4 +1,4 @@
-# IEnumerable->any($predicate) method
+# IEnumerable->any([$predicate]) method
 
 Determines whether any element of the sequence exists or satisfies a condition. (s. [Any](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.any%28v=vs.100%29.aspx)).
 
