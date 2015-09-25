@@ -24,7 +24,7 @@ The new [[sequence|System.Collections.IEnumerable interface]].
 ## Lambda expression
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq1 = Enumerable::fromValues(1, 2, 3, 4);
 $seq2 = Enumerable::fromValues('one', 'two', 'three');
@@ -41,7 +41,7 @@ foreach ($zipped as $item) {
 ### Closure
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq1 = Enumerable::fromValues(1, 2, 3, 4);
 $seq2 = Enumerable::fromValues('one', 'two', 'three');
