@@ -1,4 +1,4 @@
-# IEnumerable->min($defValue) method
+# IEnumerable->min([ $defValue [, $comparer ]]) method
 
 Gets the minimum value of that sequence (s. [Min()](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.min%28v=vs.100%29.aspx)).
 
