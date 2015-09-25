@@ -5,25 +5,29 @@ Skips a number of elements (s. [Skip()](https://msdn.microsoft.com/en-us/library
 ## Syntax
 
 ```php
-public IEnumerable skip(int $count);
+public function skip(int $count) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $count  | int  | The number of elements to skip.  |
+| $count  | [int](http://php.net/manual/en/language.types.integer.php)  | The number of elements to skip.  |
+
+### $count
+
+The number of elements to skip.
 
 ## Result
 
-The new sequence.
+The current or new [[sequence|System.Collections.IEnumerable interface]].
 
 ## Examples
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
-$seq = Enumerable::fromArray(array(239, 5979, 22));
+$seq = Enumerable::create([239, 5979, 22]);
 
 foreach ($seq->skip(1) as $item) {
     // [0] 5979
