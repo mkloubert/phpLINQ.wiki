@@ -5,7 +5,7 @@ Converts that sequence to a new PHP array (s. [ToArray()](https://msdn.microsoft
 ## Syntax
 
 ```php
-public function toArray([callable $keySelector = null]) : array;
+public function toArray([ callable $keySelector = null ]) : array;
 ```
 
 | Name  | Type  | Description  |
