@@ -12,7 +12,7 @@ public function distinct([ callable $equalityComparer = null ]) : IEnumerable;
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $equalityComparer  | callable  | [OPTIONAL] The item comparer to use.  |
+| $equalityComparer  | [[callable|Callable]]  | [OPTIONAL] The item comparer to use.  |
 
 ### $equalityComparer
 
