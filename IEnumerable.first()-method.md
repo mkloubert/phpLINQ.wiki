@@ -7,7 +7,7 @@ Throws an exception if no element was found.
 ## Syntax
 
 ```php
-public function first([ callable $predicate = null ]) : mixed;
+public function first([ predicate $predicate = null ]) : mixed;
 ```
 
 ## Parameters
