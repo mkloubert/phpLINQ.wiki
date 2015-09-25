@@ -24,14 +24,6 @@ The other sequence.
 
 The comparer that checks if two elements are the same.
 
-#### $item1
-
-An item from the current sequence.
-
-#### $item2
-
-An item from the second sequence.
-
 ## Result
 
 `TRUE` if sequences and its contents are equal; otherwise `FALSE`.
