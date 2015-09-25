@@ -5,14 +5,14 @@ Filters all elements of the sequence with a specific type (s. [OfType()](https:/
 ## Syntax
 
 ```php
-public function ofType(string|\ReflectionClass $type) : IEnumerable;
+public function ofType(string|ReflectionClass $type) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $type  | string|[ReflectionClass](http://php.net/manual/en/class.reflectionclass.php)  | The type / class.  |
+| $type  | [string](http://php.net/manual/en/language.types.string.php)\|[ReflectionClass](http://php.net/manual/en/class.reflectionclass.php)  | The type / class.  |
 
 ### $type
 
