@@ -6,7 +6,7 @@ Groups the elements of the sequence (s. [GroupBy()](https://msdn.microsoft.com/e
 
 ```php
 public function groupBy(callable $keySelector
-                        [, callable $keyComparer = null ]) : IEnumerable;
+                        [, callable $keyEqualityComparer = null ]) : IEnumerable;
 ```
 
 ## Parameters
@@ -14,7 +14,7 @@ public function groupBy(callable $keySelector
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $keySelector  | [[callable|Callable]]  | The function that provides the key for an element.  |
-| $keyEqualityComparer  | [[callable|Callable]]  | [OPTIONAL] The optional equality comparer for the keys. DEFAULT value is `NULL`.  |
+| $keyEqualityComparer  | [[callable|Callable]]  | [OPTIONAL] The optional equality comparer for the keys.  |
 
 ### $keySelector
 
