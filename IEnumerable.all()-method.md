@@ -12,7 +12,23 @@ public bool all(callable $predicate);
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicate  | callable  | The condition to use.  |
+| $predicate  | [[callable|Callable]]  | The condition to use.  |
+
+### $predicate
+
+The callable has the following structure:
+
+```php
+function (mixed $item, IIndexedItemContext $ctx) : bool;
+```
+
+#### $item
+
+The current item.
+
+#### $ctx
+
+The current [[item context|System.Collections.IIndexedItemContext interface]].
 
 ## Result
 
@@ -20,20 +36,36 @@ public bool all(callable $predicate);
 
 ## Examples
 
+### Lambda expressions
+
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(5979, 'TM', false, "MK", 23979);
 
 // (false), because 3rd element is an empty value
-$seq->reset();
-$a1 = $seq->all(function($item) {
-    return !empty($item);
-});
+$a1 = $seq->all('$x => !empty($x)');
 
 // (true), because ALL values are not (null)
 $seq->reset();
-$a2 = $seq->all(function($item) {
-    return !is_null($item);
-});
+$a2 = $seq->all('$x => $x !== null');
+```
+
+### Closures
+
+```php
+use \System\Linq\Enumerable;
+
+$seq = Enumerable::fromValues(5979, 'TM', false, "MK", 23979);
+
+// (false), because 3rd element is an empty value
+$a1 = $seq->all(function($x) {
+                    return !empty($x);
+                });
+
+// (true), because ALL values are not (null)
+$seq->reset();
+$a2 = $seq->all(function($x) {
+                    return !is_null($x);
+                });
 ```
