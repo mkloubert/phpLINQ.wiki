@@ -24,14 +24,6 @@ Is returned if sequence is empty.
 
 The custom comparer.
 
-#### $item1
-
-One item from that sequence that should be compared with `$item2`.
-
-#### $item2
-
-Another item from that sequence that should be compared with `$item1`.
-
 ## Result
 
 The minimum value of the sequence or the default value.
