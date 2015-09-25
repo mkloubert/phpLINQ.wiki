@@ -6,7 +6,7 @@ Gets the minimum value of that sequence (s. [Min()](https://msdn.microsoft.com/e
 
 ```php
 public function min([ mixed $defValue = null
-                    [, callable $comparer = null ]]) : mixed;
+                    [, comparer $comparer = null ]]) : mixed;
 ```
 
 ## Parameters
@@ -14,7 +14,7 @@ public function min([ mixed $defValue = null
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $defValue  | mixed  | [OPTIONAL] The value to return if sequence is empty.  |
-| $comparer  | [[callable|Callable]]  | [OPTIONAL] The custom comparer to use.  |
+| $comparer  | [[comparer|Comparer]]  | [OPTIONAL] The custom comparer to use.  |
 
 ### $defValue
 
@@ -23,10 +23,6 @@ Is returned if sequence is empty.
 ### $comparer
 
 The custom comparer.
-
-```php
-function (mixed $item1, mixed $item2) : int;
-```
 
 #### $item1
 
