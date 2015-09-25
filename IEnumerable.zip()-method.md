@@ -5,21 +5,40 @@ Applies a specified function to the corresponding elements of that sequence and 
 ## Syntax
 
 ```php
-public IEnumerable zip(Traversable $second, callable $selector);
+public function zip(sequence $second, callable $selector) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $second  | Traversable\|array  | The other sequence.  |
-| $selector  | callable  | The selector for the combined result items of the elements of the two sequences.  |
+| $second  | [[sequence|Sequence]]  | The other sequence.  |
+| $selector  | [[callable|Callable]]  | The selector for the combined result items of the elements of the two sequences.  |
 
 ## Result
 
-The new sequence.
+The new [[sequence|System.Collections.IEnumerable interface]].
 
 ## Examples
+
+## Lambda expression
+
+```php
+use \System\Linq;
+
+$seq1 = Enumerable::fromValues(1, 2, 3, 4);
+$seq2 = Enumerable::fromValues('one', 'two', 'three');
+
+$zipped = $seq1->zip($seq2, '($x, $y) => sprintf("%s %s", $x, $y)');
+
+foreach ($zipped as $item) {
+    // [0] '1 one'
+    // [1] '2 two'
+    // [2] '3 three'
+}
+```
+
+### Closure
 
 ```php
 use \System\Linq;
