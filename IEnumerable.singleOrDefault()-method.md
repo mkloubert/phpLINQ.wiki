@@ -15,24 +15,12 @@ public function singleOrDefault([mixed $predicateOrDefaultValue = null
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicateOrDefaultValue  | [[callable|Callable]]\|mixed  | [OPTIONAL] If only one argument is passed and that value is NOT callable, it is used as default value; otherwise it is used as condition to find the value. DEFAULT value is `NULL`  |
+| $predicateOrDefaultValue  | [[predicate|Predicate]]\|mixed  | [OPTIONAL] If only one argument is passed and that value is NOT callable, it is used as default value; otherwise it is used as condition to find the value. DEFAULT value is `NULL`  |
 | $defValue  | mixed  | [OPTIONAL] The value to return if sequence is empty. DEFAULT value is `NULL`.  |
 
 ### $predicateOrDefaultValue
 
-If that value is a callable, it has to have the following structure:
-
-```php
-function (mixed $item, IIndexedItemContext $ctx) : bool;
-```
-
-#### $item
-
-The current item.
-
-#### $ctx
-
-The current [[item context|System.Collections.IIndexedItemContext interface]].
+The predicate or default value.
 
 ### $defValue
 
