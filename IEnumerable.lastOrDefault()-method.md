@@ -1,19 +1,40 @@
 # IEnumerable->lastOrDefault([$predicateOrDefaultValue [, $defValue]]) method
 
-Returns the last element of the sequence, or a default value if no element wasfound (s. [LastOrDefault()](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.lastordefault%28v=vs.100%29.aspx)).
+Returns the last element of the sequence or a default value if no element was found (s. [LastOrDefault()](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.lastordefault%28v=vs.100%29.aspx)).
 
 ## Syntax
 
 ```php
-public mixed lastOrDefault([mixed $predicateOrDefaultValue [, mixed $defValue]]);
+public function lastOrDefault([mixed $predicateOrDefaultValue
+                              [, mixed $defValue]]) : mixed;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicateOrDefaultValue  | callable\|mixed  | [OPTIONAL] If only one argument is passed and that value is NOT callable, it is used as default value; otherwise it is used as condition to find the value. DEFAULT value is `NULL`  |
-| $defValue  | mixed  | [OPTIONAL] The value to return if sequence is empty. DEFAULT value is `NULL`.  |
+| $predicateOrDefaultValue  | [[callable|Callable]]\|mixed  | [OPTIONAL] If only one argument is passed and that value is NOT callable, it is used as default value; otherwise it is used as condition to find the value. DEFAULT value is `NULL`  |
+| $defValue  | mixed  | [OPTIONAL] The value to return if no matching element was found. DEFAULT value is `NULL`  |
+
+### $predicateOrDefaultValue
+
+If it is a callable, the predicate has the following structure:
+
+```php
+function (mixed $item, IIndexedItemContext $ctx) : bool;
+```
+
+#### $item
+
+The current item.
+
+#### $ctx
+
+The current [[item context|System.Collections.IIndexedItemContext interface]].
+
+### $defValue
+
+Is returned if no element was found / sequence is empty.
 
 ## Result
 
@@ -21,18 +42,50 @@ The last value of the sequence or the default value.
 
 ## Examples
 
-```php
-use \System\Linq;
+### Default
 
-$seq = Enumerable::fromValues(5979, 'TM', 7.7);
+```php
+use \System\Linq\Enumerable;
+
+$seq1 = Enumerable::fromValues(5979, 'TM', 7.7);
+$seq2 = Enumerable::fromValues();
 
 // 7.7
-$seq->reset();
-$a1 = $seq->lastOrDefault();
+$a1 = $seq1->lastOrDefault();
+// (false)
+$a2 = $seq2->lastOrDefault(false);
+```
 
-// 'TM', because 23979 does not exist
-$seq->reset();
-$a2 = $seq->lastOrDefault(function($item) {
-                              return $item == 23979;
-                          }, 'TM');
+### With predicate (lambda expression)
+
+```php
+use \System\Linq\Enumerable;
+
+$seq1 = Enumerable::fromValues(5979, 'TM', 5979.0, 66.6);
+$seq2 = Enumerable::fromValues();
+
+$predicate = '$x => $x == 5979';
+
+// 5979.0
+$a1 = $seq1->lastOrDefault($predicate);
+// (false)
+$a2 = $seq2->lastOrDefault($predicate, false);
+```
+
+### With predicate (closure)
+
+```php
+use \System\Linq\Enumerable;
+
+$seq1 = Enumerable::fromValues(5979, 'TM', 5979.0, 66.6);
+$seq2 = Enumerable::fromValues();
+
+$predicate = function($x) {
+                 return $x == 5979;
+             };
+
+// 5979.0
+$a1 = $seq1->lastOrDefault($predicate);
+// (false)
+$a2 = $seq2->lastOrDefault($predicate, false);
 ```
