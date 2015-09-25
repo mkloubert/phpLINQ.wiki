@@ -5,7 +5,7 @@ Determines whether all elements of the sequence satisfy a condition (s. [All(TSo
 ## Syntax
 
 ```php
-public bool all(callable $predicate);
+public function all(callable $predicate) : bool;
 ```
 
 ## Parameters
