@@ -5,26 +5,67 @@ Groups the elements of the sequence (s. [GroupBy()](https://msdn.microsoft.com/e
 ## Syntax
 
 ```php
-public IEnumerable groupBy(callable $keySelector [, callable $keyComparer = null]);
+public function groupBy(callable $keySelector
+                        [, callable $keyComparer = null]) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $keySelector  | callable  | The function that provides the key for an element.  |
-| $keyComparer  | callable  | [OPTIONAL] The optional comparer for the keys. DEFAULT value is `NULL`.  |
+| $keySelector  | [[callable|Callable]]  | The function that provides the key for an element.  |
+| $keyEqualityComparer  | [[callable|Callable]]  | [OPTIONAL] The optional equality comparer for the keys. DEFAULT value is `NULL`.  |
+
+### $keySelector
+
+The selector that returns the key for an item.
+
+```php
+function (mixed $item, IIndexedItemContext $ctx) : mixed;
+```
+
+#### $item
+
+The current item.
+
+#### $ctx
+
+The current [[item context|System.Collections.IIndexedItemContext interface]].
+
+### $keyEqualityComparer
+
+The comparer that checks if two keys are the same:
+
+```php
+function (mixed $itemKey1, mixed $itemKey2) : mixed;
+```
+
+#### $itemKey1
+
+One key that should be compared with `$itemKey2`.
+
+#### $itemKey2
+
+Another key that should be compared with `$itemKey1`.
 
 ## Result
 
-Sequence of grouped elements.
+[[Sequence|System.Collections.IEnumerable interface]] of grouped elements as [[IGrouping|System.Linq.IGrouping interface]] objects.
 
 ## Examples
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
+use \System\Linq\IGrouping;
 
-$seq = Enumerable::fromValues(true, 5979, '', 'TM', false, '23979', 'MK', null);
+$seq = Enumerable::fromValues(true,
+                              5979,
+                              '',
+                              'TM',
+                              false,
+                              '23979',
+                              'MK',
+                              null);
 
 // [other]
 //   - (true)
@@ -38,7 +79,7 @@ $seq = Enumerable::fromValues(true, 5979, '', 'TM', false, '23979', 'MK', null);
 // [string]
 //   - 'TM'
 //   - 'MK'
-$grps = $seq->groupBy(function($orgKey, $item) {
+$grps = $seq->groupBy(function($item) {
                           if (is_numeric($item)) {
                               return 'number';
                           }
@@ -56,11 +97,13 @@ $grps = $seq->groupBy(function($orgKey, $item) {
 
 // enumerate groups
 foreach ($grps as $g) {
+    /* @var IGrouping $g */
+
     // [0] 'other'
     // [1] 'number'
     // [2] 'empty'
     // [3] 'string'
-    echo $g->key();
+    $key = $g->key();
 
     // enumerate elements of current group
     foreach ($g as $item) {
