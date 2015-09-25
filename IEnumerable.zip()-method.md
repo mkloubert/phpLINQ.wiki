@@ -15,6 +15,26 @@ public function zip(sequence $second, callable $selector) : IEnumerable;
 | $second  | [[sequence|Sequence]]  | The other sequence.  |
 | $selector  | [[callable|Callable]]  | The selector for the combined result items of the elements of the two sequences.  |
 
+### $second
+
+The second sequence.
+
+### $selector
+
+The selector that produces the "zipped" items.
+
+```php
+function (mixed $item1, mixed $item2);
+```
+
+#### $item1
+
+The current element from that sequence.
+
+#### $item2
+
+The corresponding element from the second sequence.
+
 ## Result
 
 The new [[sequence|System.Collections.IEnumerable interface]].
