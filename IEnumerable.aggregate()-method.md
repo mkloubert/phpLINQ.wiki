@@ -55,9 +55,9 @@ $seq2 = Enumerable::fromValues();
 $accumulator = '($result, $x) => $result += $x';
 
 // 6
-$a1 = $seq1->aggregate($accumulator, false);
-// (false)
-$a2 = $seq2->aggregate($accumulator, false);
+$a1 = $seq1->aggregate($accumulator);
+// (null)
+$a2 = $seq2->aggregate($accumulator);
 ```
 
 ### Closure
@@ -73,8 +73,8 @@ $accumulator = function($result, $x) {
                };
 
 // 24
-$a1 = $seq1->aggregate($accumulator);
-// (null)
-$a2 = $seq2->aggregate($accumulator);
+$a1 = $seq1->aggregate($accumulator, false);
+// (false)
+$a2 = $seq2->aggregate($accumulator, false);
 ```
 
