@@ -23,8 +23,16 @@ public function orderByDescending(callable $selector
 Provides the sort value.
 
 ```php
-function (mixed $item) : mixed;
+function (mixed $item, IIndexedItemContext $ctx) : mixed;
 ```
+
+#### $item
+
+The current (original) item.
+
+#### $ctx
+
+The current [[item context|System.Collections.IIndexedItemContext interface]].
 
 ### $comparerOrPreventKeys
 
