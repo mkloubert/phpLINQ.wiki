@@ -5,31 +5,60 @@ Bypasses elements in that sequence as long as a specified condition is true and 
 ## Syntax
 
 ```php
-public IEnumerable skipWhile(callable $predicate);
+public function skipWhile(callable $predicate) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicate  | callable  | The condition to use.  |
+| $predicate  | [[callable|Callable]]  | The condition to use.  |
+
+### $predicate
+
+The callable has the following structure:
+
+```php
+function (mixed $item, IIndexedItemContext $ctx) : bool;
+```
+
+#### $item
+
+The current item.
+
+#### $ctx
+
+The [[item context|System.Collections.IIndexedItemContext interface]] for `$item`.
 
 ## Result
 
-The new sequence.
+The new [[sequence|System.Collections.IEnumerable interface]].
 
 ## Examples
 
+### Lambda expression
+
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(239, 5979, 22);
 
-$predicate = function($item) {
-    return $item == 239; 
-};
+foreach ($seq->skipWhile('$x => $x == 239') as $item) {
+    // [0] 5979
+    // [1] 22
+}
+```
 
-foreach ($seq->skipWhile($predicate) as $item) {
+### Closure
+
+```php
+use \System\Linq\Enumerable;
+
+$seq = Enumerable::fromValues(239, 5979, 22);
+
+foreach ($seq->skipWhile(function ($x) {
+                             return $x == 239; 
+                         }) as $item) {
     // [0] 5979
     // [1] 22
 }
