@@ -22,7 +22,7 @@ The zero based index.
 
 ## Result
 
-The value / default value.
+The element.
 
 ## Examples
 
