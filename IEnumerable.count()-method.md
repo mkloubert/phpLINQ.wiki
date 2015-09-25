@@ -5,7 +5,7 @@ Counts the elements of that sequence (s. [Count()](https://msdn.microsoft.com/en
 ## Syntax
 
 ```php
-public int count();
+public function count() : int;
 ```
 
 ## Result
@@ -15,7 +15,7 @@ The number of elements.
 ## Examples
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(5979, 'TM', null);
 
