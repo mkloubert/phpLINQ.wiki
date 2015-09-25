@@ -65,7 +65,7 @@ use \System\Linq\Enumerable;
 $seq = Enumerable::fromValues('tm', 'MK');
 
 // (true)
-$a = $seq->contains("TM", '($x, $y) => strcasecmp($x, $y)');
+$a = $seq->contains("TM", '($x, $y) => 0 === strcasecmp($x, $y)');
 ```
 
 ### Custom comparer (closure)
@@ -77,6 +77,6 @@ $seq = Enumerable::fromValues('tm', 'MK');
 
 // (true)
 $a = $seq->contains("MK", function($x, $y) {
-                              return strcasecmp($x, $y); 
+                              return 0 === strcasecmp($x, $y); 
                           });
 ```
