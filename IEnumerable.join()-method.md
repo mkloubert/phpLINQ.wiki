@@ -84,11 +84,11 @@ function (mixed $outerKey, mixed $innerKey) : bool;
 
 #### $outerKey
 
-The key of an from that sequence.
+The key of an item from that sequence.
 
 #### $innerKey
 
-The key of an from the other sequence.
+The key of an item from the other sequence.
 
 ## Result
 
