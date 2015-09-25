@@ -5,15 +5,24 @@ Returns a value at a specific position or a default value if not found (s. [Elem
 ## Syntax
 
 ```php
-public mixed elementAtOrDefault(int $index [, mixed $defValue]);
+public function elementAtOrDefault(int $index
+                                   [, mixed $defValue = null ]) : mixed;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $index  | Integer  | The zero-based index.  |
-| $defValue  | mixed  | [OPTIONAL] The value to return if element was not found. DEFAULT value is `NULL`.  |
+| $index  | [int](http://php.net/manual/en/language.types.integer.php)  | The zero-based index.  |
+| $defValue  | mixed  | [OPTIONAL] The value to return if element was not found.  |
+
+### $index
+
+The zero based index.
+
+### $defValue
+
+Is returned if element was not found.
 
 ## Result
 
@@ -21,19 +30,35 @@ The value / default value.
 
 ## Examples
 
-```php
-use \System\Linq;
+### In range
 
-$seq1 = Enumerable::fromValues(1, 2, 3);
-$seq2 = Enumerable::createEmpty();
+```php
+use \System\Linq\Enumerable;
+
+$seq = Enumerable::fromValues(1, 2, 3);
 
 // 2
-$res1 = $seq1->elementAtOrDefault(1, 'TM');
+$res = $seq->elementAtOrDefault(1, 'TM');
+```
+
+### Empty
+
+```php
+use \System\Linq\Enumerable;
+
+$seq = Enumerable::fromValues();
 
 // 'TM'
-$res2 = $seq1->reset()
-             ->elementAtOrDefault(3, 'TM');
+$res = $seq->elementAtOrDefault(1, 'TM');
+```
 
-// 'MK'
-$res3 = $seq2->elementAtOrDefault(0, 'MK');
+### Out of range
+
+```php
+use \System\Linq\Enumerable;
+
+$seq = Enumerable::fromValues(1, 2, 3);
+
+// (false)
+$res = $seq->elementAtOrDefault(3, false);
 ```
