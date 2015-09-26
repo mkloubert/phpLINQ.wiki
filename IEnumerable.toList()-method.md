@@ -1,0 +1,77 @@
+# IEnumerable->toList([$equalityComparer]) method
+
+Converts that sequence to a list (s. [ToList()](https://msdn.microsoft.com/en-us/library/bb342261%28v=vs.110%29.aspx)).
+
+## Syntax
+
+```php
+public function toList([ equality_comparer $equalityComparer = null ]) : IList;
+```
+
+| Name  | Type  | Description  |
+| ------------- | ------------- | ------------- |
+| $equalityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The custom equality comparer to use.  |
+
+### $equalityComparer
+
+The custom equality comparer for the items of the list.
+
+## Result
+
+The new [[list|System.Collections.IList interface]].
+
+## Examples
+
+### Default
+
+```php
+use \System\Linq\Enumerable;
+
+$list = Enumerable::create([1, '2', 3.4, null, 6.5, false])
+                  ->toList();
+
+foreach ($list as $key => $item) {
+    // [0] $key = 0; $item = 1
+    // [1] $key = 1; $item = '2'
+    // [2] $key = 2; $item = 3.4
+    // [3] $key = 3; $item = null
+    // [4] $key = 4; $item = 6.5
+    // [5] $key = 5; $item = (false)
+}
+
+// (true)
+$is0 = isset($list[0]);
+// (true)
+$ie0 = 1 === $list[0];
+
+$list->remove(1);
+foreach ($list->reset() as $key => $item) {
+    // [0] $key = 0; $item = 1
+    // [1] $key = 1; $item = 3.4
+    // [2] $key = 2; $item = null
+    // [3] $key = 3; $item = 6.5
+    // [4] $key = 4; $item = (false)
+}
+
+$list->insert(2, 'two');
+foreach ($list->reset() as $key => $item) {
+    // [0] $key = 0; $item = 1
+    // [1] $key = 1; $item = 3.4
+    // [2] $key = 2; $item = 'two'
+    // [3] $key = 3; $item = null
+    // [4] $key = 4; $item = 6.5
+    // [5] $key = 5; $item = (false)
+}
+
+$list->clear();
+
+$list->add('hello');
+foreach ($list->reset() as $key => $item) {
+    // [0] $key = 0; $item = 'hello'
+}
+
+```
+
+
+
+
