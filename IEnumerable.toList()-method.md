@@ -1,4 +1,4 @@
-# IEnumerable->toList([$equalityComparer]) method
+# IEnumerable->toList([$equalityComparer [, $itemValidator]]) method
 
 Converts that sequence to a list (s. [ToList()](https://msdn.microsoft.com/en-us/library/bb342261%28v=vs.110%29.aspx)).
 
