@@ -1,78 +1,91 @@
-# IEnumerable->toDictionary([$keySelector [, $keyComparer]]) method
+# IEnumerable->toDictionary([$keyComparer [, $keyValidator [, $valueValidator]]]) method
 
-Converts that sequence to a new [hashtable / dictionary](https://msdn.microsoft.com/en-us/library/system.collections.idictionary%28v=vs.110%29.aspx) (s. [ToDictionary()](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.todictionary%28v=vs.100%29.aspx)).
+Converts that sequence to a new dictionary (s. [ToDictionary()](https://msdn.microsoft.com/en-us/library/system.linq.enumerable.todictionary%28v=vs.100%29.aspx)).
 
 ## Syntax
 
 ```php
-public IDictionary toDictionary([callable $keySelector [, callable $keyComparer]]);
+public function toDictionary([ equality_comparer $keyComparer = null
+                             [, callable $keyValidator = null
+                             [, callable $valueValidator = null ]]]) : IDictionary;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $keySelector  | callable  | [OPTIONAL] The optional key selector. DEFAULT value is `NULL`.  |
-| $keyComparer  | callable  | [OPTIONAL] The optional key comparer. DEFAULT value is `NULL`.  |
+| $keyComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The optional key comparer.  |
+| $keyValidator  | [[value_validator|Value validator]]  | [OPTIONAL] The optional key validator.  |
+| $valueValidator  | [[value_validator|Value validator]]  | [OPTIONAL] The optional value validator.  |
+
+### $keyComparer
+
+Compares if two keys are the same.
+
+### $keyValidator
+
+Validates if a value is valid to use as key.
+
+### $valueValidator
+
+Validates if a value is valid to use as value.
 
 ## Result
 
-The new dictionary.
+The new [[dictionary|System.Collections.IDictionary interface]].
 
 ## Examples
 
 ### Simple example
 
 ```php
-use \System\Linq;
+use \System\Linq\Enuermable;
 
-$seq = Enumerable::fromArray(array('a' => 239,
-                                   'b' => 5979,
-                                   'c' => 1));
+$seq = Enumerable::create(['A' => 239,
+                           'b' => 5979,
+                           'c' => 1]);
 
-// ['a'] => 239
+// ['A'] => 239
 // ['b'] => 5979
 // ['c'] => 1
 $dict = $seq->toDictionary();
 ```
 
-### Key selector
+### Key comparer (lambda expression)
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
-$seq = Enumerable::fromArray(array('a' => 239,
-                                   'b' => 5979,
-                                   'c' => 1));
+$seq = Enumerable::create(['a' => 239,
+                           'B' => 5979]);
 
-// ['a :: 239']  => 239
-// ['b :: 5979'] => 5979
-// ['c :: 1']    => 1
-$dict = $seq->toDictionary(function($key, $item) {
-                               return sprintf('%s :: %s',
-                                              $key,
-                                              $item);
-                           });
+$dict = $seq->toDictionary('($x, $y) => 0 === strcasecmp(trim($x), trim($y))');
+                           
+// all are (true)
+// because all will be mapped to 'a'
+$a1 = isset($dict['a']);
+$a2 = isset($dict['A']);
+$a3 = isset($dict[' a  ']);
+$a4 = isset($dict['  A  ']);
+
+// all will return 5979
+// because all will be mapped to 'B'
+$b1 = $dict['b'];
+$b2 = $dict['B'];
+$b3 = $dict[' b'];
+$b4 = $dict[' B  '];
 ```
 
-### Key comparer
-
-For the new dictionary you can define a custom key comparer function:
+### Key comparer (closure)
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
-$seq = Enumerable::fromArray(array('a' => 239,
-                                   'B' => 5979));
+$seq = Enumerable::create(['a' => 239,
+                           'B' => 5979]);
 
-$dict = $seq->toDictionary(null,
-
-                           // compares keys case-insensitive
-                           // without whitespace at the beginning
-                           // and the end
-                           function($x, $y) {
-                               return trim(strtolower($x)) ==
-                                      trim(strtolower($y));
+$dict = $seq->toDictionary(function($x, $y) {
+                               return 0 === strcasecmp(trim($x), trim($y));
                            });
                            
 // all are (true)
