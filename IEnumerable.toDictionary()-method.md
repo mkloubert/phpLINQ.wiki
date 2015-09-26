@@ -205,7 +205,7 @@ use \System\ArgumentException;
 use \System\Linq\Enumerable;
 
 $valueValidator = function ($x) {
-                      return is_string($x);
+                      return !is_string($x);
                   };
 
 try {
