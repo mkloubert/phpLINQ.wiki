@@ -5,30 +5,18 @@ Bypasses elements in that sequence as long as a specified condition is true and 
 ## Syntax
 
 ```php
-public function skipWhile(callable $predicate) : IEnumerable;
+public function skipWhile(predicate $predicate) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicate  | [[callable|Callable]]  | The condition to use.  |
+| $predicate  | [[predicate|Predicate]]  | The condition to use.  |
 
 ### $predicate
 
-The callable has the following structure:
-
-```php
-function (mixed $item, IIndexedItemContext $ctx) : bool;
-```
-
-#### $item
-
-The current item.
-
-#### $ctx
-
-The [[item context|System.Collections.IIndexedItemContext interface]] for `$item`.
+The condition to use.
 
 ## Result
 
