@@ -69,9 +69,47 @@ $list->add('hello');
 foreach ($list->reset() as $key => $item) {
     // [0] $key = 0; $item = 'hello'
 }
-
 ```
 
+### With equality comparer (lambda expression)
+
+```php
+use \System\Linq\Enumerable;
+
+$list = Enumerable::create([1, '2', 3.4])
+                  ->toList('($x, $y) => $x === $y');
+
+// 1
+$io0 = $list->indexOf('2');
+// -1
+$io1 = $list->indexOf(2);
+
+// (false)
+$ci0 = $list->containsItem('1');
+// (true)
+$ci1 = $list->containsItem(1);
+```
+
+### With equality comparer (closure)
+
+```php
+use \System\Linq\Enumerable;
+
+$list = Enumerable::create([1, '2', 3.4])
+                  ->toList(function($x, $y) {
+                               return $x === $y;
+                           });
+
+// 2
+$io0 = $list->indexOf(3.4);
+// -1
+$io1 = $list->indexOf('3.4');
+
+// (false)
+$ci0 = $list->containsItem(2);
+// (true)
+$ci1 = $list->containsItem('2');
+```
 
 
 
