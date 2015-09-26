@@ -174,7 +174,10 @@ use \System\Linq\Enumerable;
 $valueValidator = '$x => !is_string($x)';
 
 try {
-    $dict1 = Enumerable::create(['a' => 23.9, 'B' => 5979, 'C' => null, 'd' => false])
+    $dict1 = Enumerable::create(['a' => 23.9,
+                                 'B' => 5979,
+                                 'C' => null,
+                                 'd' => false])
                        ->toDictionary(null, null, $valueValidator);
 }
 catch (ArgumentException $ex) {
@@ -206,7 +209,10 @@ $valueValidator = function ($x) {
                   };
 
 try {
-    $dict1 = Enumerable::create(['a' => 23.9, 'B' => 5979, 'C' => null, 'd' => false])
+    $dict1 = Enumerable::create(['a' => 23.9,
+                                 'B' => 5979,
+                                 'C' => null,
+                                 'd' => false])
                        ->toDictionary(null, null, $valueValidator);
 }
 catch (ArgumentException $ex) {
