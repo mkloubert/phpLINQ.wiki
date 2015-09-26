@@ -5,16 +5,22 @@ Converts that sequence to a list (s. [ToList()](https://msdn.microsoft.com/en-us
 ## Syntax
 
 ```php
-public function toList([ equality_comparer $equalityComparer = null ]) : IList;
+public function toList([ equality_comparer $equalityComparer = null 
+                       [, value_validator $itemValidator = null ]]) : IList;
 ```
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $equalityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The custom equality comparer to use.  |
+| $itemValidator  | [[value_validator|Value validator]]  | [OPTIONAL] The custom item validator to use.  |
 
 ### $equalityComparer
 
 The custom equality comparer for the items of the list.
+
+### $itemValidator
+
+The custom validator for the items of the list.
 
 ## Result
 
