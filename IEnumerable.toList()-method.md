@@ -46,18 +46,18 @@ $ie0 = 1 === $list[0];
 
 $list->remove(1);
 foreach ($list->reset() as $key => $item) {
-    // [0] $key = 0; $item = 1
+    // [0] $key = 0; $item = '2'
     // [1] $key = 1; $item = 3.4
     // [2] $key = 2; $item = null
     // [3] $key = 3; $item = 6.5
     // [4] $key = 4; $item = (false)
 }
 
-$list->insert(2, 'two');
+$list->insert(2, 'one');
 foreach ($list->reset() as $key => $item) {
-    // [0] $key = 0; $item = 1
+    // [0] $key = 0; $item = '2'
     // [1] $key = 1; $item = 3.4
-    // [2] $key = 2; $item = 'two'
+    // [2] $key = 2; $item = 'one'
     // [3] $key = 3; $item = null
     // [4] $key = 4; $item = 6.5
     // [5] $key = 5; $item = (false)
