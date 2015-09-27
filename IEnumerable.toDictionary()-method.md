@@ -6,8 +6,8 @@ Converts that sequence to a new dictionary (s. [ToDictionary()](https://msdn.mic
 
 ```php
 public function toDictionary([ equality_comparer $keyComparer = null
-                             [, callable $keyValidator = null
-                             [, callable $valueValidator = null ]]]) : IDictionary;
+                             [, value_validator $keyValidator = null
+                             [, value_validator $valueValidator = null ]]]) : IDictionary;
 ```
 
 ## Parameters
