@@ -36,6 +36,7 @@ For all other items:
 * `bool` (s. [is_bool()](http://php.net/manual/en/function.is-bool.php))
 * `callable` (s. [is_callable()](http://php.net/manual/en/function.is-callable.php))
 * `int` (s. [is_int()](http://php.net/manual/en/function.is-int.php))
+* `numeric` (s. [is_numeric()](http://php.net/manual/en/function.is-numeric.php))
 * `null`
 * `scalar` (s. [is_scalar()](http://php.net/manual/en/function.is-scalar.php))
 
@@ -90,7 +91,7 @@ foreach ($seq->ofType('callable') as $item) {
 ### Integers
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(1, null, false, '2', true, 0.0, 3);
 
@@ -103,7 +104,7 @@ foreach ($seq->ofType('int') as $item) {
 ### (null) references
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(1, null, 'null', false, '2', true, 0.0, 3);
 
@@ -111,10 +112,31 @@ $seq = Enumerable::fromValues(1, null, 'null', false, '2', true, 0.0, 3);
 $cnt = count($seq->ofType('null'));
 ```
 
+### Numeric
+
+```php
+use \System\Linq\Enumerable;
+
+$seq = Enumerable::fromValues(1,
+                              null,
+                              new stdClass(),
+                              '2',
+                              3.5,
+                              false,
+                              true,
+                              new DateTime());
+
+foreach ($seq->ofType('numeric') as $item) {
+    // [0] 1
+    // [1] '2'
+    // [2] 3.5
+}
+```
+
 ### Objects (general)
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(1,
                               null,
@@ -134,7 +156,7 @@ foreach ($seq->ofType('object') as $item) {
 ### Objects (specific)
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 $seq = Enumerable::fromValues(1,
                               null,
                               new stdClass(),
@@ -152,7 +174,7 @@ foreach ($seq->ofType(DateTime::class) as $item) {
 ### Objects (specific by reflector)
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(1,
                               null,
@@ -173,7 +195,7 @@ foreach ($seq->ofType($rc) as $item) {
 ### Scalars
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(1,
                               null,
@@ -196,7 +218,7 @@ foreach ($seq->ofType('scalar') as $item) {
 ### Strings
 
 ```php
-use \System\Linq;
+use \System\Linq\Enumerable;
 
 $seq = Enumerable::fromValues(1, null, '2', 3);
 
