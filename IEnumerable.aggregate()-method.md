@@ -51,6 +51,7 @@ use \System\Linq\Enumerable;
 
 $seq1 = Enumerable::fromValues(1, 2, 3);
 $seq2 = Enumerable::fromValues();
+$seq3 = Enumerable::fromValues(1, 2, 3);
 
 $accumulator = '($result, $x) => $result += $x';
 
@@ -58,6 +59,9 @@ $accumulator = '($result, $x) => $result += $x';
 $a1 = $seq1->aggregate($accumulator);
 // (null)
 $a2 = $seq2->aggregate($accumulator);
+// 4, because sequences with one element will
+// simply return the first element
+$a3 = $seq3->aggregate($accumulator);
 ```
 
 ### Closure
