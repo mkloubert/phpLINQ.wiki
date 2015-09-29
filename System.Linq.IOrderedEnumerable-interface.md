@@ -2,6 +2,12 @@
 
 Describes an ordered sequence.
 
+## Syntax
+
+```php
+interface IOrderedEnumerable extends \System\Collections\IEnumerable;
+```
+
 ## Methods
 
 | Name  | Description  |
