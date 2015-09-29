@@ -5,7 +5,7 @@ Describes a list that provides methods for read operations.
 ## Syntax
 
 ```php
-interface IList extends \System\Collections\IReadOnlyList;
+interface IReadOnlyList extends \System\Collections\IReadOnlyCollection;
 ```
 
 ## Inherited from
