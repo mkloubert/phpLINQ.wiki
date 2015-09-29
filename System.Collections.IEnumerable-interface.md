@@ -2,6 +2,15 @@
 
 Describes a sequence.
 
+## Syntax
+
+```php
+interface IEnumerable extends \Countable,
+                              \Iterator,
+                              \Serializable
+                              \System\IObject;
+```
+
 ## Methods
 
 | Name  | Description  |
