@@ -10,7 +10,7 @@ interface IDictionary extends \System\Collections\IReadOnlyDictionary;
 
 ## Inherited from
 
-* [[IReadOnlyList|System.Collections.IReadOnlyDictionary interface]]
+* [[IReadOnlyDictionary|System.Collections.IReadOnlyDictionary interface]]
 
 ## Methods
 
