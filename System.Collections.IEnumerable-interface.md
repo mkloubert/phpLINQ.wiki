@@ -1,4 +1,4 @@
-@TODO
+Describes a sequence.
 
 ## Methods
 
