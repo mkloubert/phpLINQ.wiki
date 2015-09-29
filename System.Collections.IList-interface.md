@@ -1,4 +1,5 @@
 # System.Collections.IList interface
+
 Describes a list.
 
 ## Syntax
