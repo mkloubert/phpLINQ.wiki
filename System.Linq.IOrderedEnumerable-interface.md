@@ -6,7 +6,7 @@ Describes an ordered sequence.
 
 | Name  | Description  |
 | ------------- | ------------- |
-| [[then()|IEnumerable.then() method]]  | Performs a sub ordering on the current sequence by using the items as sort values.  |
-| [[thenBy()|IEnumerable.thenBy() method]]  | Performs a sub ordering on the current sequence.  |
-| [[thenByDescending()|IEnumerable.thenByDescending() method]]  | Performs a descending sub ordering on the current sequence.  |
-| [[thenDescending()|IEnumerable.thenDescending() method]]  | Performs a descending sub ordering on the current sequence by using the items as sort values.  |
+| [[then()|IOrderedEnumerable.then() method]]  | Performs a sub ordering on the current sequence by using the items as sort values.  |
+| [[thenBy()|IOrderedEnumerable.thenBy() method]]  | Performs a sub ordering on the current sequence.  |
+| [[thenByDescending()|IOrderedEnumerable.thenByDescending() method]]  | Performs a descending sub ordering on the current sequence.  |
+| [[thenDescending()|IOrderedEnumerable.thenDescending() method]]  | Performs a descending sub ordering on the current sequence by using the items as sort values.  |
