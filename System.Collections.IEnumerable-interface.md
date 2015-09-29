@@ -1,3 +1,5 @@
+# System.Collections.IEnumerable interface
+
 Describes a sequence.
 
 ## Methods
