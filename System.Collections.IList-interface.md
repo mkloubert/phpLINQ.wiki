@@ -7,6 +7,10 @@ Describes a list.
 interface IList extends \System\Collections\IReadOnlyList;
 ```
 
+## Inherited from
+
+* [[IReadOnlyList|System.Collections.IReadOnlyList interface]]
+
 ## Methods
 
 | Name  | Description  |
