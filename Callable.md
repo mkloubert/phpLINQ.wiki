@@ -30,9 +30,9 @@ function (mixed $item,
           IIndexedItemContext $ctx) : mixed;
 ```
 
-What means that `$ctx` is send as 2nd argument to `trim()`.
+What means that the object in `$ctx` is send as 2nd argument to `trim()`.
 
-The target function will convert `$ctx` to a [string](http://php.net/manual/en/language.types.string.php) and what will happen is this:
+The target function will convert `$ctx` to a [string](http://php.net/manual/en/language.types.string.php) (in that case the full class name) and what will happen is this:
 
 ```php
 // 1st item
