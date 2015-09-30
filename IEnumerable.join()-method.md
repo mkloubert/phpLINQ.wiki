@@ -9,7 +9,7 @@ public function join(sequence $inner,
                      callable $outerKeySelector,
                      callable $innerKeySelector,
                      callable $resultSelector
-                     [, callable $keyComparer = null ]) : IEnumerable;
+                     [, equality_comparer $keyComparer = null ]) : IEnumerable;
 ```
 
 ## Parameters
@@ -20,7 +20,7 @@ public function join(sequence $inner,
 | $outerKeySelector  | [[callable|Callable]]  | The key selector for the items of that sequence.  |
 | $innerKeySelector  | [[callable|Callable]]  | The key selector for the items of the other sequence.  |
 | $resultSelector  | [[callable|Callable]]  | The function that provides the result value for two matching elements.  |
-| $keyComparer  | [[callable|Callable]]  | [OPTIONAL] The custom key comparer.  |
+| $keyComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The custom key comparer.  |
 
 ### $inner
 
@@ -77,18 +77,6 @@ An corresponding item of `$outerItem` from the other sequence.
 ### $keyComparer
 
 The equality comparer that checks if two item keys are equal or not.
-
-```php
-function (mixed $outerKey, mixed $innerKey) : bool;
-```
-
-#### $outerKey
-
-The key of an item from that sequence.
-
-#### $innerKey
-
-The key of an item from the other sequence.
 
 ## Result
 
