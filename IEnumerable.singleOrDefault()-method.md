@@ -22,6 +22,12 @@ public function singleOrDefault([mixed $predicateOrDefaultValue = null
 
 The predicate or default value.
 
+If it is a callable, the predicate has the following structure:
+
+```php
+function (mixed $item, IIndexedItemContext $ctx) : bool;
+```
+
 ### $defValue
 
 The value to return if sequence is empty.
