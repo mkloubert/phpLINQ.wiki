@@ -6,7 +6,7 @@ Sorts the sequence in descending order (s. [OrderByDescending()](https://msdn.mi
 
 ```php
 public function orderByDescending(callable $selector
-                                  [, callable|bool $comparerOrPreventKeys = null
+                                  [, comparer|bool $comparerOrPreventKeys = null
                                   [, bool $preventKeys = false ]]) : IEnumerable;
 ```
 
@@ -15,7 +15,7 @@ public function orderByDescending(callable $selector
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $selector  | [[callable|Callable]]  | The selector that provides the sort value.  |
-| $comparerOrPreventKeys  | [[callable|Callable]]\|[bool](http://php.net/manual/en/language.types.boolean.php)  | [OPTIONAL] The custom sort algorithm. If only 2 arguments are submitted and $comparerOrPreventKeys is a boolean, it is handled as value for $preventKeys and is set to default.  |
+| $comparerOrPreventKeys  | [[comparer|Comparer]]\|[bool](http://php.net/manual/en/language.types.boolean.php)  | [OPTIONAL] The custom sort algorithm. If only 2 arguments are submitted and $comparerOrPreventKeys is a boolean, it is handled as value for $preventKeys and is set to default.  |
 | $preventKeys  | [bool](http://php.net/manual/en/language.types.boolean.php)  | [OPTIONAL] Prevent original keys or not.  |
 
 ### $selector
@@ -36,21 +36,7 @@ The current [[item context|System.Collections.IIndexedItemContext interface]].
 
 ### $comparerOrPreventKeys
 
-The sort algorithm / comparer.
-
-If that value is a [[callable|Callable]], it has the following structure
-
-```php
-function (mixed $item1, mixed $item2) : int;
-```
-
-#### $item1
-
-One transformed item (by selector) from that sequence that should be compared with `$item2`.
-
-#### $item2
-
-Another transformed item (by selector) from that sequence that should be compared with `$item1`.
+The sort algorithm / comparer or the value for `$preventKeys` if only 2 arguments are submitted and this value is a boolean.
 
 ### $preventKeys
 
