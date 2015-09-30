@@ -63,4 +63,15 @@ $trimmed = Enumerable::create([' A ', 'b', 'c  ', ' d'])
 
 ```
 
-If you use a function or method, you also should add the full namespace to prevent side effets.
+If you use a function or method, you also should add the full namespace to prevent side effects.
+
+In some cases it makes sense to simply use function names as callables:
+
+```php
+$ordered = Enumerable::create(['a', 'c', 'e', 'b'])
+                     ->order('\strcmp');
+```
+
+Functions like [strcmp](http://php.net/manual/en/function.strcmp.php) or [strcasecmp](http://php.net/manual/en/function.strcasecmp.php) expect callbacks that have the structure of an [[equality_comparer|Equality comparer]].
+
+And this is what should never make problems.
