@@ -18,7 +18,11 @@ public function first([ predicate $predicate = null ]) : mixed;
 
 ### $predicate
 
-The custom predciate to use.
+The predicate has the following structure:
+
+```php
+function (mixed $item, IIndexedItemContext $ctx) : bool;
+```
 
 ## Result
 
