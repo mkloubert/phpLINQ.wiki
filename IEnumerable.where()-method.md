@@ -5,7 +5,7 @@ Filters the elements of that sequence (s. [Where()](https://msdn.microsoft.com/e
 ## Syntax
 
 ```php
-public function where(callable $predicate) : IEnumerable;
+public function where(predicate $predicate) : IEnumerable;
 ```
 
 ## Parameters
