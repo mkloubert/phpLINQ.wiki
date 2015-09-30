@@ -1,3 +1,5 @@
+# Predicate
+
 A predicate is a [[callable|Callable]] that checks if an item satisfies a condition.
 
 Such a predicate has the following structure:
