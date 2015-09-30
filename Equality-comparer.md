@@ -1,3 +1,5 @@
+# Equality comparer
+
 An equality comparer is a [[callable|Callable]] that checks if two values are the same / equal.
 
 Such a comparer has the following structure:
