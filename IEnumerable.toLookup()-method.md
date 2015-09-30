@@ -15,20 +15,20 @@ public function toLookup([ callable $keySelector = null
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $keySelector  | [[callable|Callable]]  | The function that provides the key for an element.  |
-| $keyComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The comparer for the keys.  |
+| $keyEqualityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The comparer for the keys.  |
 | $elementSelector  | [[callable|Callable]]  | [OPTIONAL] Selects the final element.  |
 
 ### $keySelector
 
-Provides the key for an element.
+Provides the key for an element (s. [[groupBy()|IEnumerable.groupBy() method]]).
 
 ### $keyComparer
 
-Checks if two keys are the same.
+Checks if two keys are the same (s. [[groupBy()|IEnumerable.groupBy() method]]).
 
 ### $elementSelector
 
-Selects the final element.
+Selects the final element (s. [[select()|IEnumerable.select() method]]).
 
 ## Result
 
