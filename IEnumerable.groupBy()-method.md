@@ -1,4 +1,4 @@
-# IEnumerable->groupBy($keySelector [, $keyComparer]) method
+# IEnumerable->groupBy($keySelector [, $keyEqualityComparer]) method
 
 Groups the elements of the sequence (s. [GroupBy()](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.enumerable.groupby%28v=vs.100%29.aspx)).
 
@@ -6,7 +6,7 @@ Groups the elements of the sequence (s. [GroupBy()](https://msdn.microsoft.com/e
 
 ```php
 public function groupBy(callable $keySelector
-                        [, callable $keyEqualityComparer = null ]) : IEnumerable;
+                        [, equality_comparer $keyEqualityComparer = null ]) : IEnumerable;
 ```
 
 ## Parameters
@@ -14,7 +14,7 @@ public function groupBy(callable $keySelector
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $keySelector  | [[callable|Callable]]  | The function that provides the key for an element.  |
-| $keyEqualityComparer  | [[callable|Callable]]  | [OPTIONAL] The optional equality comparer for the keys.  |
+| $keyEqualityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The optional equality comparer for the keys.  |
 
 ### $keySelector
 
@@ -34,19 +34,7 @@ The current [[item context|System.Collections.IIndexedItemContext interface]].
 
 ### $keyEqualityComparer
 
-The comparer that checks if two keys are the same:
-
-```php
-function (mixed $itemKey1, mixed $itemKey2) : mixed;
-```
-
-#### $itemKey1
-
-One key that should be compared with `$itemKey2`.
-
-#### $itemKey2
-
-Another key that should be compared with `$itemKey1`.
+The comparer that checks if two keys are the same.
 
 ## Result
 
