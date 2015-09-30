@@ -5,30 +5,18 @@ Returns a distincted version of that sequence (s. [Distinct()](https://msdn.micr
 ## Syntax
 
 ```php
-public function distinct([ callable $equalityComparer = null ]) : IEnumerable;
+public function distinct([ equality_comparer $equalityComparer = null ]) : IEnumerable;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $equalityComparer  | [[callable|Callable]]  | [OPTIONAL] The item comparer to use.  |
+| $equalityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The item comparer to use.  |
 
 ### $equalityComparer
 
 Compare two elements if they are the same.
-
-```php
-function (mixed $item1, mixed $item2) : bool;
-```
-
-#### $item1
-
-One item from the sequence that should be compared with `$item2`.
-
-#### $item2
-
-Another item from the sequence that should be compared with `$item1`.
 
 ## Result
 
