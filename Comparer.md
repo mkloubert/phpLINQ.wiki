@@ -1,3 +1,5 @@
+# Comparer
+
 A comparer is a [[callable|Callable]] that checks if a left value is equal, less than or greater than a right one.
 
 Such a comparer has the following structure:
