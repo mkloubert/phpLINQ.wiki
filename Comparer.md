@@ -28,6 +28,10 @@ function ($x, $y) : int {
 
     if ($y instanceof \System\IObject) {
         if ($y instanceof \System\IComparable) {
+            if (\PHP_INT_MIN === $yComparedToX) {
+                return \PHP_INT_MAX;
+            }
+
             return $y->compareTo($x) * -1;
         }
 
