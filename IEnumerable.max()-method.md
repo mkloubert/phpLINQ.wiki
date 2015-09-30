@@ -6,14 +6,14 @@ Gets the maximum value of that sequence (s. [Max()](https://msdn.microsoft.com/e
 
 ```php
 public function max([ mixed $defValue = null
-                    [, callable $comparer = null ]]) : mixed;
+                    [, comparer $comparer = null ]]) : mixed;
 ```
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $defValue  | mixed  | [OPTIONAL] The value to return if sequence is empty.  |
-| $comparer  | [[callable|Callable]]  | [OPTIONAL] The custom comparer to use.  |
+| $comparer  | [[comparer|Comparer]]  | [OPTIONAL] The custom comparer to use.  |
 
 ### $defValue
 
@@ -22,18 +22,6 @@ Is returned if sequence is empty.
 ### $comparer
 
 The custom comparer.
-
-```php
-function (mixed $item1, mixed $item2) : int;
-```
-
-#### $item1
-
-One item from that sequence that should be compared with `$item2`.
-
-#### $item2
-
-Another item from that sequence that should be compared with `$item1`.
 
 ## Result
 
