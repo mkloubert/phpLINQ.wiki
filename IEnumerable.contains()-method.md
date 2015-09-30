@@ -6,7 +6,7 @@ Determines whether the sequence contains a specified element (s. [Contains(TSour
 
 ```php
 public function contains(mixed $item
-                         [, callable $equalityComparer = null ]) : bool;
+                         [, equality_comparer $equalityComparer = null ]) : bool;
 ```
 
 ## Parameters
@@ -14,7 +14,7 @@ public function contains(mixed $item
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $item  | mixed  | The element to search for.  |
-| $equalityComparer  | [[callable|Callable]]  | [OPTIONAL] The item comparer to use.  |
+| $equalityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The item comparer to use.  |
 
 ### $item
 
@@ -23,18 +23,6 @@ The element to search for.
 ### $equalityComparer
 
 Compare two elements if they are the same.
-
-```php
-function (mixed $otherItem, mixed $item) : bool;
-```
-
-#### $otherItem
-
-An item from that sequence that should be compared with `$item`.
-
-#### $item
-
-The element to search for what should be compared with `$otherItem`.
 
 ## Result
 
