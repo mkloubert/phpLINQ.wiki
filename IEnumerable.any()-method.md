@@ -5,30 +5,18 @@ Determines whether any element of the sequence exists or satisfies a condition. 
 ## Syntax
 
 ```php
-public function any([ callable $predicate = null ]) : bool;
+public function any([ predicate $predicate = null ]) : bool;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicate  | [[callable|Callable]]  | [OPTIONAL] The condition to use.  |
+| $predicate  | [[predicate|Predicate]]  | [OPTIONAL] The condition to use.  |
 
 ### $predicate
 
-The callable has the following structure:
-
-```php
-function (mixed $item, IIndexedItemContext $ctx) : bool;
-```
-
-#### $item
-
-The current item.
-
-#### $ctx
-
-The current [[item context|System.Collections.IIndexedItemContext interface]].
+The condition to use.
 
 ## Result
 
