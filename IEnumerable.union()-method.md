@@ -6,7 +6,7 @@ Produces the set union of that sequence and another (s. [Union()](https://msdn.m
 
 ```php
 public function union(sequence $second
-                      [, callable $equalityComparer]) : IEnumerable;
+                      [, equality_comparer $equalityComparer]) : IEnumerable;
 ```
 
 ## Parameters
@@ -14,7 +14,7 @@ public function union(sequence $second
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $second  | [[sequence|Sequence]]  | The other sequence.  |
-| $equalityComparer  | [[callable|Callable]]  | [OPTIONAL] The equality comparer to use.  |
+| $equalityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The equality comparer to use.  |
 
 ### $second
 
