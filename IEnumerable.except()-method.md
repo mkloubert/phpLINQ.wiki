@@ -6,13 +6,13 @@ Produces the difference between that sequence and another (s. [Except()](https:/
 
 ```php
 public function except(sequence $second
-                       [, callable $equalityComparer = null ]) : IEnumerable;
+                       [, equality_comparer $equalityComparer = null ]) : IEnumerable;
 ```
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $second  | [[sequence|Sequence]]  | The other sequence.  |
-| $equalityComparer  | [[callable|Callable]]  | [OPTIONAL] The item comparer to use.  |
+| $equalityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The item comparer to use.  |
 
 ### $second
 
@@ -21,18 +21,6 @@ The other sequence.
 ### $equalityComparer
 
 The equality comparer that checks if two items of the sequences are the same.
-
-```php
-function (mixed $item1, mixed $item2) : bool;
-```
-
-#### $item1
-
-An item from that sequence.
-
-#### $item2
-
-An item from the other sequence.
 
 ## Result
 
