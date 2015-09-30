@@ -48,10 +48,18 @@ trim(' d', 'System.Collections.EachItemContext');
 The best way is to wrap the use of `trim()`:
 
 ```php
-use \System\Linq\Enumerable;
-
 $trimmed = Enumerable::create([' A ', 'b', 'c  ', ' d'])
-                     ->select('$x => \trim($x)');
+                     ->select('$x => \trim($x)');  // MUCH BETTER!
+
+```
+
+Or as closure:
+
+```php
+$trimmed = Enumerable::create([' A ', 'b', 'c  ', ' d'])
+                     ->select(function($x) {
+                                  return \trim($x);
+                              });
 
 ```
 
