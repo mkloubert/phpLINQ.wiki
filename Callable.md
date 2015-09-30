@@ -74,4 +74,4 @@ $ordered = Enumerable::create(['a', 'c', 'e', 'b'])
 
 Functions like [strcmp](http://php.net/manual/en/function.strcmp.php) or [strcasecmp](http://php.net/manual/en/function.strcasecmp.php) expect callbacks that have the structure of an [[equality_comparer|Equality comparer]].
 
-And this is what should never make problems.
+And this is the only thing what should never make problems.
