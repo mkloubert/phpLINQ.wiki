@@ -5,30 +5,18 @@ Determines whether all elements of the sequence satisfy a condition (s. [All(TSo
 ## Syntax
 
 ```php
-public function all(callable $predicate) : bool;
+public function all(predicate $predicate) : bool;
 ```
 
 ## Parameters
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicate  | [[callable|Callable]]  | The condition to use.  |
+| $predicate  | [[predicate|Predicate]]  | The condition to use.  |
 
 ### $predicate
 
-The callable has the following structure:
-
-```php
-function (mixed $item, IIndexedItemContext $ctx) : bool;
-```
-
-#### $item
-
-The current item.
-
-#### $ctx
-
-The current [[item context|System.Collections.IIndexedItemContext interface]].
+The condition to use.
 
 ## Result
 
