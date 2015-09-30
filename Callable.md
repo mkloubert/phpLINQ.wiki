@@ -57,7 +57,7 @@ Or as closure:
 
 ```php
 $trimmed = Enumerable::create([' A ', 'b', 'c  ', ' d'])
-                     ->select(function($x) {
+                     ->select(function(string $x) : string {
                                   return \trim($x);
                               });
 
