@@ -79,9 +79,9 @@ $seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
 
 foreach ($seq->orderByDescending('$x => $x',
                                  '($x, $y) => strcmp($y, $x)') as $key => $item) {
-    // $key => 'a'; $item => '1'
-    // $key => 'b'; $item => '2'
-    // $key => 'c'; $item => '3'
+    // $key => 'a'; $item => 1
+    // $key => 'b'; $item => 2
+    // $key => 'c'; $item => 3
 }
 ```
 
@@ -95,8 +95,8 @@ foreach ($seq->orderByDescending(true,  // indicates to use the item itself
                                  function ($x, $y) {
                                      return strcmp($y, $x);
                                  }) as $key => $item) {
-    // $key => 'a'; $item => '1'
-    // $key => 'b'; $item => '2'
-    // $key => 'c'; $item => '3'
+    // $key => 'a'; $item => 1
+    // $key => 'b'; $item => 2
+    // $key => 'c'; $item => 3
 }
 ```
