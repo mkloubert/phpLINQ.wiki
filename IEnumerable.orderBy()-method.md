@@ -6,8 +6,7 @@ Sorts the sequence in ascending order (s. [OrderBy()](https://msdn.microsoft.com
 
 ```php
 public function orderBy(callable $selector
-                        [, comparer$comparer = null
-                        [, bool $preventKeys = false ]]) : IEnumerable;
+                        [, comparer$comparer = null]) : IEnumerable;
 ```
 
 ## Parameters
