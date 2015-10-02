@@ -34,7 +34,7 @@ The current [[item context|System.Collections.IIndexedItemContext interface]].
 
 ### $comparer
 
-The sort algorithm / comparer or the value for `$preventKeys` if only 2 arguments are submitted and the value is a boolean.
+The sort algorithm / comparer.
 
 ## Result
 
