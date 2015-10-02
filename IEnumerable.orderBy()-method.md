@@ -6,7 +6,7 @@ Sorts the sequence in ascending order (s. [OrderBy()](https://msdn.microsoft.com
 
 ```php
 public function orderBy(callable $selector
-                        [, comparer|bool $comparerOrPreventKeys = null
+                        [, comparer$comparer = null
                         [, bool $preventKeys = false ]]) : IEnumerable;
 ```
 
@@ -15,8 +15,7 @@ public function orderBy(callable $selector
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $selector  | [[callable|Callable]]  | The selector that provides the sort value.  |
-| $comparerOrPreventKeys  | [[comparer|Comparer]]\|[bool](http://php.net/manual/en/language.types.boolean.php)  | [OPTIONAL] The custom sort algorithm. If only 2 arguments are submitted and $comparerOrPreventKeys is a boolean, it is handled as value for $preventKeys and is set to default.  |
-| $preventKeys  | [bool](http://php.net/manual/en/language.types.boolean.php)  | [OPTIONAL] Prevent original keys or not.  |
+| $comparer  | [[comparer|Comparer]]  | [OPTIONAL] The custom sort algorithm.  |
 
 ### $selector
 
@@ -34,13 +33,9 @@ The current (original) item.
 
 The current [[item context|System.Collections.IIndexedItemContext interface]].
 
-### $comparerOrPreventKeys
+### $comparer
 
 The sort algorithm / comparer or the value for `$preventKeys` if only 2 arguments are submitted and the value is a boolean.
-
-### $preventKeys
-
-`TRUE` if prevent original keys; otherwise `FALSE`
 
 ## Result
 
@@ -56,9 +51,9 @@ $seq = Enumerable::fromValues(2, 3, 1);
 $seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
 
 foreach ($seq->orderBy('$x => $x') as $key => $item) {
-    // $key => 0; $item => 1
-    // $key => 1; $item => 2
-    // $key => 2; $item => 3
+    // $key => 'a'; $item => 1
+    // $key => 'b'; $item => 2
+    // $key => 'c'; $item => 3
 }
 ```
 
@@ -72,9 +67,9 @@ $seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
 foreach ($seq->orderBy(function($x) {
                            return $x; 
                        }) as $key => $item) {
-    // $key => 0; $item => 1
-    // $key => 1; $item => 2
-    // $key => 2; $item => 3
+    // $key => 'a'; $item => 1
+    // $key => 'b'; $item => 2
+    // $key => 'c'; $item => 3
 }
 ```
 
@@ -85,9 +80,9 @@ $seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
 
 foreach ($seq->orderBy('$x => $x',
                        '($x, $y) => strcmp($y, $x)') as $key => $item) {
-    // $key => 0; $item => '3'
-    // $key => 1; $item => '2'
-    // $key => 2; $item => '1'
+    // $key => 'c'; $item => '3'
+    // $key => 'b'; $item => '2'
+    // $key => 'a'; $item => '1'
 }
 ```
 
@@ -101,32 +96,6 @@ foreach ($seq->orderBy(true,  // indicates to use the item itself
                        function ($x, $y) {
                            return strcmp($y, $x);
                        }) as $key => $item) {
-    // $key => 0; $item => '3'
-    // $key => 1; $item => '2'
-    // $key => 2; $item => '1'
-}
-```
-
-### Prevent keys
-
-```php
-$seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
-
-foreach ($seq->orderBy('$x => $x', true) as $key => $item) {
-    // $key => 'a'; $item => '1'
-    // $key => 'b'; $item => '2'
-    // $key => 'c'; $item => '3'
-}
-```
-
-### Prevent keys (custom algorithm)
-
-```php
-$seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
-
-foreach ($seq->orderBy('$x => $x',
-                       '($x, $y) => strcmp($y, $x)',
-                       true) as $key => $item) {
     // $key => 'c'; $item => '3'
     // $key => 'b'; $item => '2'
     // $key => 'a'; $item => '1'
