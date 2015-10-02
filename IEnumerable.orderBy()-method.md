@@ -1,4 +1,4 @@
-# IEnumerable->orderBy($selector [, $comparerOrPreventKeys [, $preventKeys]]) method
+# IEnumerable->orderBy($selector [, $comparer ]) method
 
 Sorts the sequence in ascending order (s. [OrderBy()](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.enumerable.orderby%28v=vs.100%29.aspx)).
 
@@ -6,7 +6,7 @@ Sorts the sequence in ascending order (s. [OrderBy()](https://msdn.microsoft.com
 
 ```php
 public function orderBy(callable $selector
-                        [, comparer$comparer = null ]) : IEnumerable;
+                        [, comparer $comparer = null ]) : IEnumerable;
 ```
 
 ## Parameters
@@ -79,9 +79,9 @@ $seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
 
 foreach ($seq->orderBy('$x => $x',
                        '($x, $y) => strcmp($y, $x)') as $key => $item) {
-    // $key => 'c'; $item => '3'
-    // $key => 'b'; $item => '2'
-    // $key => 'a'; $item => '1'
+    // $key => 'c'; $item => 3
+    // $key => 'b'; $item => 2
+    // $key => 'a'; $item => 1
 }
 ```
 
@@ -95,8 +95,8 @@ foreach ($seq->orderBy(true,  // indicates to use the item itself
                        function ($x, $y) {
                            return strcmp($y, $x);
                        }) as $key => $item) {
-    // $key => 'c'; $item => '3'
-    // $key => 'b'; $item => '2'
-    // $key => 'a'; $item => '1'
+    // $key => 'c'; $item => 3
+    // $key => 'b'; $item => 2
+    // $key => 'a'; $item => 1
 }
 ```
