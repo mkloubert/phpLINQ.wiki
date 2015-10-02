@@ -1,4 +1,4 @@
-# IEnumerable->orderByDescending($selector [, $comparerOrPreventKeys [, $preventKeys]]) method
+# IEnumerable->orderByDescending($selector [, $comparerOrPreventKeys ]) method
 
 Sorts the sequence in descending order (s. [OrderByDescending()](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.enumerable.orderbydescending%28v=vs.100%29.aspx)).
 
@@ -6,8 +6,7 @@ Sorts the sequence in descending order (s. [OrderByDescending()](https://msdn.mi
 
 ```php
 public function orderByDescending(callable $selector
-                                  [, comparer|bool $comparerOrPreventKeys = null
-                                  [, bool $preventKeys = false ]]) : IEnumerable;
+                                  [, comparer|bool $comparer = null ]) : IEnumerable;
 ```
 
 ## Parameters
@@ -15,8 +14,7 @@ public function orderByDescending(callable $selector
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $selector  | [[callable|Callable]]  | The selector that provides the sort value.  |
-| $comparerOrPreventKeys  | [[comparer|Comparer]]\|[bool](http://php.net/manual/en/language.types.boolean.php)  | [OPTIONAL] The custom sort algorithm. If only 2 arguments are submitted and $comparerOrPreventKeys is a boolean, it is handled as value for $preventKeys and is set to default.  |
-| $preventKeys  | [bool](http://php.net/manual/en/language.types.boolean.php)  | [OPTIONAL] Prevent original keys or not.  |
+| $comparer  | [[comparer|Comparer]]  | [OPTIONAL] The custom sort algorithm.  |
 
 ### $selector
 
@@ -34,13 +32,9 @@ The current (original) item.
 
 The current [[item context|System.Collections.IIndexedItemContext interface]].
 
-### $comparerOrPreventKeys
+### $comparer
 
-The sort algorithm / comparer or the value for `$preventKeys` if only 2 arguments are submitted and this value is a boolean.
-
-### $preventKeys
-
-`TRUE` if prevent original keys; otherwise `FALSE`
+The sort algorithm / comparer.
 
 ## Result
 
@@ -56,9 +50,9 @@ $seq = Enumerable::fromValues(2, 3, 1);
 $seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
 
 foreach ($seq->orderByDescending('$x => $x') as $key => $item) {
-    // $key => 0; $item => 3
-    // $key => 1; $item => 2
-    // $key => 2; $item => 1
+    // $key => 'c'; $item => 3
+    // $key => 'b'; $item => 2
+    // $key => 'a'; $item => 1
 }
 ```
 
@@ -72,9 +66,9 @@ $seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
 foreach ($seq->orderByDescending(function($x) {
                                      return $x; 
                                  }) as $key => $item) {
-    // $key => 0; $item => 3
-    // $key => 1; $item => 2
-    // $key => 2; $item => 1
+    // $key => 'c'; $item => 3
+    // $key => 'b'; $item => 2
+    // $key => 'a'; $item => 1
 }
 ```
 
@@ -85,9 +79,9 @@ $seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
 
 foreach ($seq->orderByDescending('$x => $x',
                                  '($x, $y) => strcmp($y, $x)') as $key => $item) {
-    // $key => 0; $item => '1'
-    // $key => 1; $item => '2'
-    // $key => 2; $item => '3'
+    // $key => 'a'; $item => '1'
+    // $key => 'b'; $item => '2'
+    // $key => 'c'; $item => '3'
 }
 ```
 
@@ -101,35 +95,8 @@ foreach ($seq->orderByDescending(true,  // indicates to use the item itself
                                  function ($x, $y) {
                                      return strcmp($y, $x);
                                  }) as $key => $item) {
-    // $key => 0; $item => '1'
-    // $key => 1; $item => '2'
-    // $key => 2; $item => '3'
-}
-```
-
-### Prevent keys
-
-```php
-$seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
-
-foreach ($seq->orderByDescending('$x => $x', true) as $key => $item) {
-    // $key => 'c'; $item => '3'
-    // $key => 'b'; $item => '2'
-    // $key => 'a'; $item => '1'
-}
-```
-
-### Prevent keys (custom algorithm)
-
-```php
-$seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
-
-foreach ($seq->orderByDescending('$x => $x',
-                                 '($x, $y) => strcmp($y, $x)',
-                                 true) as $key => $item) {
     // $key => 'a'; $item => '1'
     // $key => 'b'; $item => '2'
     // $key => 'c'; $item => '3'
 }
 ```
-
