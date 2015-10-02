@@ -1,6 +1,6 @@
 # Lambda expression
 
-A lambda expression is a string that will be converted to a [closure](http://php.net/manual/en/functions.anonymous.php).
+A lambda expression is a [[callable|Callable]] as string that will be converted to a [closure](http://php.net/manual/en/functions.anonymous.php).
 
 The following function
 
