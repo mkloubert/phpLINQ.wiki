@@ -6,7 +6,7 @@ Sorts the sequence in descending order (s. [OrderByDescending()](https://msdn.mi
 
 ```php
 public function orderByDescending(callable $selector
-                                  [, comparer|bool $comparer = null ]) : IEnumerable;
+                                  [, comparer $comparer = null ]) : IEnumerable;
 ```
 
 ## Parameters
