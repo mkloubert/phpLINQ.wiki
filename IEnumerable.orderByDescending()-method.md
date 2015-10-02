@@ -1,4 +1,4 @@
-# IEnumerable->orderByDescending($selector [, $comparerOrPreventKeys ]) method
+# IEnumerable->orderByDescending($selector [, $comparer ]) method
 
 Sorts the sequence in descending order (s. [OrderByDescending()](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.enumerable.orderbydescending%28v=vs.100%29.aspx)).
 
