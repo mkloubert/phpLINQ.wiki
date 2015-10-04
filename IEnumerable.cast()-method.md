@@ -14,7 +14,7 @@ public function cast(string $type
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $type  | [string](http://php.net/manual/en/language.types.string.php)  | The name of the target type.  |
-| $provider  | [[IFormatProvider|IFormatProvider interface]]  | The custom format provider to use.  |
+| $provider  | [[IFormatProvider|System.IFormatProvider interface]]  | The custom format provider to use.  |
 
 ### $type
 
@@ -27,7 +27,7 @@ Valid values are:
 
 ### $provider
 
-The custom [[format provider|IFormatProvider interface]] to use.
+The custom [[format provider|System.IFormatProvider interface]] to use.
 
 ## Result
 
