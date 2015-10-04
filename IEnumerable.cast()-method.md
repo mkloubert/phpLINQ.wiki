@@ -1,11 +1,12 @@
-# IEnumerable->cast($type) method
+# IEnumerable->cast($type [, $provider]) method
 
 Casts all elements of the sequence to a new type (s. [Cast()](https://msdn.microsoft.com/en-us/library/vstudio/bb341406%28v=vs.100%29.aspx)).
 
 ## Syntax
 
 ```php
-public function cast(string $type) : IEnumerable;
+public function cast(string $type
+                     [ IFormatProvider $provider = null ]) : IEnumerable;
 ```
 
 ## Parameters
@@ -13,6 +14,7 @@ public function cast(string $type) : IEnumerable;
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
 | $type  | [string](http://php.net/manual/en/language.types.string.php)  | The name of the target type.  |
+| $provider  | [[IFormatProvider|IFormatProvider interface]]  | The custom format provider to use.  |
 
 ### $type
 
@@ -21,6 +23,11 @@ Valid values are:
 * Anything that is supported by [PHP (type casting)](http://php.net/manual/en/language.types.type-juggling.php#language.types.typecasting).
 * `callable` will cast any item to a [[callable|Callable]]. If an item is NO callable, it is wrapped into a [closure](http://php.net/manual/en/class.closure.php) that returns the value itself.
 * `function` is an alias for `callable`.
+* `null` is an alias for `unset`.
+
+### $provider
+
+The custom [[format provider|IFormatProvider interface]] to use.
 
 ## Result
 
