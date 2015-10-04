@@ -23,6 +23,7 @@ Valid values are:
 * Anything that is supported by [PHP (type casting)](http://php.net/manual/en/language.types.type-juggling.php#language.types.typecasting).
 * `callable` will cast any item to a [[callable|Callable]]. If an item is NO callable, it is wrapped into a [closure](http://php.net/manual/en/class.closure.php) that returns the value itself.
 * `function` is an alias for `callable`.
+* `lazy` wraps the input value to an [[ILazy|System.ILazy interface]] object.
 * `null` is an alias for `unset`.
 
 ### $provider
