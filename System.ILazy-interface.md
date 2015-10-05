@@ -66,7 +66,7 @@ sleep(5);
 
 $value2 = $obj->value();
 
-// all are (true), because the value is created only one
+// all are (true), because the value is created only once
 $areSame1 = $value1 === $value2;
 $areSame2 = $value1->getTimestamp() == $value2->getTimestamp();
 ```
