@@ -18,7 +18,7 @@ or shorter
 
 `$a, $b => $a + $b`
 
-If you need for lines for the function body, you can simply use brackets (`{}`):
+If you need more lines for the function body, you can simply use brackets (`{}`):
 
 ```
 ($a, $b) => {
@@ -52,7 +52,7 @@ Only use `'` (single quotes) to define a lambda expression:
 $calSum = '($a, $b) => $a + $b';
 ```
 
-Otherwise you can get problems with the "variable parsing" feature of PHP if you use double quotes (`"`)!
+Otherwise you can (and will) get problems with the "variable parsing" feature of PHP if you use double quotes (`"`)!
 
 ## Outer variables
 
