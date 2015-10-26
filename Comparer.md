@@ -18,26 +18,21 @@ The default logic (represented by a `NULL` reference) acts the following way:
 
 ```php
 function ($x, $y) : int {
-    if ($x instanceof \System\IObject) {
-        if ($x instanceof \System\IComparable) {
-            return $x->compareTo($y);
-        }
-
+    if ($x instanceof IComparable) {
+        return $x->compareTo($y);
+    }
+    else if ($x instanceof IEquatable) {
         if ($x->equals($y)) {
             return 0;
         }
     }
 
-    if ($y instanceof \System\IObject) {
-        if ($y instanceof \System\IComparable) {
-            $yComparedToX = $y->compareTo($x);
-            if (\PHP_INT_MIN === $yComparedToX) {
-                return \PHP_INT_MAX;
-            }
+    if ($y instanceof IComparable) {
+        $yToXComparer = new DescendingComparer($y);
 
-            return $y->compareTo($x) * -1;
-        }
-
+        return $yToXComparer->compareTo($x);
+    }
+    else if ($y instanceof IEquatable) {
         if ($y->equals($x)) {
             return 0;
         }
