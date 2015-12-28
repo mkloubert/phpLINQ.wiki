@@ -22,7 +22,7 @@ If an item is an object, the following values are valid:
 
 * The full class / interface name
 * The underlying [ReflectionClass](http://php.net/manual/en/class.reflectionclass.php) object
-* `callable` (for [PHP callables](http://php.net/manual/en/language.types.callable.php) like [closures](http://php.net/manual/en/class.closure.php), [functions](http://php.net/manual/en/language.functions.php) or objects with magic [__invoke()](http://php.net/manual/en/language.oop5.magic.php#object.invoke)) method
+* `callable` (for [PHP callables](http://php.net/manual/en/language.types.callable.php) like [closures](http://php.net/manual/en/class.closure.php), [functions](http://php.net/manual/en/language.functions.php) or objects with magic [__invoke()](http://php.net/manual/en/language.oop5.magic.php#object.invoke) method)
 * `object`
 
 If an item is a `NULL` reference, the following values are valid:
