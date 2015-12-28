@@ -21,7 +21,7 @@ use \System\Linq\Enumerable;
 
 $seq = Enumerable::create(['b' => 2, 'c' => 3, 'a' => 1]);
 
-foreach ($seq->reverse(true) as $key => $item) {
+foreach ($seq->reverse() as $key => $item) {
     // $key => 'a'; $item => 1
     // $key => 'c'; $item => 3
     // $key => 'b'; $item => 2
