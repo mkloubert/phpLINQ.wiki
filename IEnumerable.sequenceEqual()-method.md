@@ -1,4 +1,4 @@
-# IEnumerable->sequenceEqual($second [, $equalityComparer]) method
+# IEnumerable->sequenceEqual($second [, $equalityComparer [, $keyEqualityComparer]]) method
 
 Checks if the items of that sequence are all equal with the items of another one (s. [SequenceEqual()](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.enumerable.sequenceequal%28v=vs.100%29.aspx)).
 
@@ -6,7 +6,8 @@ Checks if the items of that sequence are all equal with the items of another one
 
 ```php
 public function sequenceEqual(sequence $second
-                              [, equality_comparer $equalityComparer = null ]) : bool;
+                              [, equality_comparer $equalityComparer = null
+                              [, equality_comparer $keyEqualityComparer = null ]]) : bool;
 ```
 
 ## Parameters
@@ -15,6 +16,7 @@ public function sequenceEqual(sequence $second
 | ------------- | ------------- | ------------- |
 | $second  | [[sequence|Sequence]]  | The other sequence.  |
 | $equalityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The equality comparer to use.  |
+| $keyEqualityComparer  | [[equality_comparer|Key equality comparer]]  | [OPTIONAL] The equality comparer for the keys to use.  |
 
 ### $second
 
@@ -23,6 +25,12 @@ The other sequence.
 ### $equalityComparer
 
 The comparer that checks if two elements are the same.
+
+### $keyEqualityComparer
+
+The comparer that checks if the keys of two elements are the same.
+
+If that value is `NULL`, the keys will NOT be compared.
 
 ## Result
 
