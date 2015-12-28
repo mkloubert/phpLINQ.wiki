@@ -16,7 +16,7 @@ public function sequenceEqual(sequence $second
 | ------------- | ------------- | ------------- |
 | $second  | [[sequence|Sequence]]  | The other sequence.  |
 | $equalityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The equality comparer to use.  |
-| $keyEqualityComparer  | [[equality_comparer|Key equality comparer]]  | [OPTIONAL] The equality comparer for the keys to use.  |
+| $keyEqualityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The equality comparer for the keys to use.  |
 
 ### $second
 
