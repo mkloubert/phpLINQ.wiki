@@ -16,7 +16,7 @@ interface IDictionary extends \System\Collections\IReadOnlyDictionary;
 
 | Name  | Description  |
 | ------------- | ------------- |
-| [[add()|IDictionary.add() method]]  | Adds a new entry.  |
-| [[clear()|IDictionary.clear() method]]  | Removes all entries.  |
-| [[remove()|IDictionary.remove() method]]  | s. [[removeKey()|IDictionary.removeKey() method]]  |
-| [[removeKey()|IDictionary.removeKey() method]]  | Removes an entry by key.  |
+| [[add()\|IDictionary.add() method]]  | Adds a new entry.  |
+| [[clear()\|IDictionary.clear() method]]  | Removes all entries.  |
+| [[remove()\|IDictionary.remove() method]]  | s. [[removeKey()|IDictionary.removeKey() method]]  |
+| [[removeKey()\|IDictionary.removeKey() method]]  | Removes an entry by key.  |
