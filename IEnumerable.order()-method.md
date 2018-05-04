@@ -36,6 +36,6 @@ $a = $seq->order()
 $seq = Enumerable::values('2', '3', '1');
 
 // ['3', '2', '1']
-$a = $seq->order(function($x, $y) { return strcmp($x, $y) * 1; })
+$a = $seq->order(function($x, $y) { return strcmp($x, $y) * -1; })
          ->toArray();
 ```
