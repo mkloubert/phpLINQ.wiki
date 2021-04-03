@@ -36,6 +36,6 @@ $a = $seq->orderDescending()
 $seq = Enumerable::values('2', '3', '1');
 
 // ['1', '2', '3']
-$a = $seq->orderDescending(function($x, $y) { return strcmp($x, $y) * 1; })
+$a = $seq->orderDescending(function($x, $y) { return strcmp($x, $y) * -1; })
          ->toArray();
 ```
