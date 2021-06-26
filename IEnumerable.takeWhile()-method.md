@@ -10,7 +10,7 @@ public function takeWhile(predicate $predicate) : IEnumerable;
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $predicate  | [[predicate|Predicate]]  | The condition to use.  |
+| $predicate  | [[predicate\|Predicate]]  | The condition to use.  |
 
 ### $predicate
 
