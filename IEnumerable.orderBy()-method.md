@@ -13,8 +13,8 @@ public function orderBy(callable $selector
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $selector  | [[callable|Callable]]  | The selector that provides the sort value.  |
-| $comparer  | [[comparer|Comparer]]  | [OPTIONAL] The custom sort algorithm.  |
+| $selector  | [[callable\|Callable]]  | The selector that provides the sort value.  |
+| $comparer  | [[comparer\|Comparer]]  | [OPTIONAL] The custom sort algorithm.  |
 
 ### $selector
 
