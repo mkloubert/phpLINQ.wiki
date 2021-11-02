@@ -12,7 +12,7 @@ public function selectMany(callable $selector) : IEnumerable;
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $selector  | [[callable|Callable]]  | The selector that transforms the current element to a [[sequence|Sequence]].  |
+| $selector  | [[callable\|Callable]]  | The selector that transforms the current element to a [[sequence\|Sequence]].  |
 
 ### $selector
 
