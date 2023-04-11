@@ -14,9 +14,9 @@ public function sequenceEqual(sequence $second
 
 | Name  | Type  | Description  |
 | ------------- | ------------- | ------------- |
-| $second  | [[sequence|Sequence]]  | The other sequence.  |
-| $equalityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The equality comparer to use.  |
-| $keyEqualityComparer  | [[equality_comparer|Equality comparer]]  | [OPTIONAL] The equality comparer for the keys to use.  |
+| $second  | [[sequence\|Sequence]]  | The other sequence.  |
+| $equalityComparer  | [[equality_comparer\|Equality comparer]]  | [OPTIONAL] The equality comparer to use.  |
+| $keyEqualityComparer  | [[equality_comparer\|Equality comparer]]  | [OPTIONAL] The equality comparer for the keys to use.  |
 
 ### $second
 
